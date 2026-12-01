@@ -1,0 +1,6 @@
+{
+  "name": "BANGLAVERSE",
+  "description": "One Nation. One Digital Universe. — এক বাংলাদেশ, এক ডিজিটাল বিশ্ব। A bilingual digital ecosystem uniting GRAMVERSE, Probashi Connect, Porashona 360, and Digital Doctor Khana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
