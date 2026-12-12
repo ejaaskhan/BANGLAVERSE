@@ -327,7 +327,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!supabase) return { error: getNotConfiguredError(language) };
       try {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}/login`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         return {
           error: error ? formatAuthErrorMessage(error, language, 'reset') : null,
