@@ -331,8 +331,8 @@ function buildSystemInstruction(params: {
   ].join('\n');
 }
 
-async function startServer() {
-  const app = express();
+export const app = express(); async function startServer() {
+  // app is exported above so Vercel can run it as a serverless function
   app.disable('x-powered-by');
   // Allow larger payloads strictly on authenticated admin location import endpoints (CSV/Excel/JSON)
   app.use('/api/admin/locations/import', express.json({ limit: '5mb' }));
@@ -1293,7 +1293,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  if (!process.env.VERCEL) app.listen(PORT, '0.0.0.0', () => {
     console.log(`BANGLAVERSE full-stack server running on http://0.0.0.0:${PORT}`);
   });
 }
