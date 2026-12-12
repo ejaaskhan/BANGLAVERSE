@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, CheckCircle2, GraduationCap, KeyRound, Save } from 'lucide-react';
-import { PorashonaShell } from '../../components/PorashonaShell';
+import { PorashonaShell } from '../../components/PorashonaShell'; import { SampleDataNotice } from '../../components/SampleDataNotice';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -91,7 +91,7 @@ export function PorashonaStudentPage() {
     totalLessons > 0 ? Math.min(100, Math.round((completedIds.length / totalLessons) * 100)) : 0;
 
   return (
-    <PorashonaShell>
+    <PorashonaShell> <SampleDataNotice source="sample" />
       <div className="mx-auto max-w-[1200px] space-y-6 px-4 py-8 sm:px-6">
         <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
