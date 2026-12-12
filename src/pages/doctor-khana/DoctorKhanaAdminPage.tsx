@@ -14,7 +14,7 @@ import {
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { isSupabaseConfigured } from '../../lib/supabase';
-import { DoctorKhanaShell } from '../../components/DoctorKhanaShell';
+import { DoctorKhanaShell } from '../../components/DoctorKhanaShell'; import { SampleDataNotice } from '../../components/SampleDataNotice';
 import {
   adminUpdateAppointmentStatus,
   adminUpdateDoctorVerification,
@@ -175,7 +175,7 @@ export function DoctorKhanaAdminPage() {
   };
 
   return (
-    <DoctorKhanaShell>
+    <DoctorKhanaShell> <SampleDataNotice source="sample" />
       <section className="border-b border-slate-200 bg-slate-50 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#006A4E]">
