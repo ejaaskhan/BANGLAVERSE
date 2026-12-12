@@ -920,7 +920,7 @@ export const app = express(); async function startServer() {
     }
   });
 
-  app.get('/api/locations/children', locationReadRateLimit, async (req, res) => { await refreshSupabaseOverlay(createSupabaseAdminClient());;
+  app.get('/api/locations/children', locationReadRateLimit, async (req, res) => { const requestedLevel = req.query.level; if (requestedLevel === 'ward' || requestedLevel === 'mouza' || requestedLevel === 'village' || requestedLevel === 'mahalla') { await refreshSupabaseOverlay(createSupabaseAdminClient()); } else { void refreshSupabaseOverlay(createSupabaseAdminClient()); };
     const level = req.query.level;
     if (!isLocationLevel(level)) {
       res.status(400).json({ error: 'Valid administrative level query parameter is required.' });
