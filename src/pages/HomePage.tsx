@@ -13,7 +13,7 @@ import {
 import { useLanguage } from '../contexts/LanguageContext';
 import { DEMO_STATISTICS, FAQ_ITEMS, LATEST_UPDATES, MODULES } from '../data/modules';
 import type { ModuleSlug } from '../types/database';
-import { DigitalGlobe } from '../components/DigitalGlobe';
+import { DigitalGlobe } from '../components/DigitalGlobe'; import { supabase } from '../lib/supabase';
 
 const MODULE_ICONS: Record<ModuleSlug, React.ComponentType<{ className?: string }>> = {
   gramverse: Sprout,
@@ -51,7 +51,7 @@ export function HomePage() {
   const [contactTopic, setContactTopic] = useState('general');
   const [contactMessage, setContactMessage] = useState('');
   const [contactError, setContactError] = useState<string | null>(null);
-  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactSubmitted, setContactSubmitted] = useState(false); const [contactSubmitting, setContactSubmitting] = useState(false);
 
   // Smooth scroll when landing with a hash (e.g., /#services)
   useEffect(() => {
@@ -185,7 +185,7 @@ export function HomePage() {
       return;
     }
 
-    setContactSubmitted(true);
+    if (!supabase) { setContactError(pick({ bn: 'বার্তা পাঠানো যাচ্ছে না, Supabase কনফিগার করা নেই।', en: 'Cannot send message: Supabase is not configured.' })); return; } setContactSubmitting(true); const { error } = await supabase.from('contact_messages').insert({ kind: 'contact', name: contactName.trim(), email: contactEmail.trim(), subject: contactTopic, message: contactMessage.trim() }); setContactSubmitting(false); if (error) { setContactError(pick({ bn: 'বার্তা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।', en: 'Your message could not be saved. Please try again.' })); return; } setContactSubmitted(true);
   };
 
   const scrollToServices = () => {
@@ -777,7 +777,7 @@ export function HomePage() {
                 {t.contact.sectionSubtitle}
               </p>
               <p className="mt-6 text-xs leading-relaxed text-slate-500">
-                {t.contact.demoNotice}
+                {pick({ bn: 'আপনার বার্তা সংরক্ষণ করা হবে এবং টিম দেখতে পারবে।', en: 'Your message will be saved for the team to review.' })}
               </p>
             </div>
 
@@ -893,7 +893,7 @@ export function HomePage() {
                       type="submit"
                       className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#006A4E] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00503B]"
                     >
-                      {t.contact.submitButton}
+                      {contactSubmitting ? pick({ bn: 'পাঠানো হচ্ছে…', en: 'Sending…' }) : t.contact.submitButton}
                     </button>
                   </form>
                 )}
