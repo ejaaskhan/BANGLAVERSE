@@ -44,7 +44,7 @@ export function PorashonaAdminPage() {
   const { roles } = useAuth();
   const bn = language === 'bn';
 
-  const isAdminAuthorized = !isSupabaseConfigured || roles.includes('admin');
+  const isAdminAuthorized = !isSupabaseConfigured || roles.includes('admin') || roles.includes('super_admin');
 
   const [activeTab, setActiveTab] = useState<AdminCmsTab>('classes');
   const [catalog, setCatalog] = useState<PorashonaCatalogBundle | null>(null);
