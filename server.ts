@@ -21,7 +21,7 @@ import {
   commitLocationImport,
   getImportLogs,
   getLocationChildren,
-  getLocationStats,
+  getLocationStats, refreshSupabaseOverlay,
   getUrbanBodiesForDistrict,
   resolveLocationById,
   resolveSelectionSummary,
@@ -920,7 +920,7 @@ export const app = express(); async function startServer() {
     }
   });
 
-  app.get('/api/locations/children', locationReadRateLimit, (req, res) => {
+  app.get('/api/locations/children', locationReadRateLimit, async (req, res) => { await refreshSupabaseOverlay(createSupabaseAdminClient());;
     const level = req.query.level;
     if (!isLocationLevel(level)) {
       res.status(400).json({ error: 'Valid administrative level query parameter is required.' });
@@ -956,7 +956,7 @@ export const app = express(); async function startServer() {
     res.json(getUrbanBodiesForDistrict(districtId));
   });
 
-  app.get('/api/locations/search', locationReadRateLimit, (req, res) => {
+  app.get('/api/locations/search', locationReadRateLimit, async (req, res) => { await refreshSupabaseOverlay(createSupabaseAdminClient());;
     const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 120) : '';
     const levelParam = req.query.level;
     const level: BangladeshLocationLevel | 'all' = isLocationLevel(levelParam) ? levelParam : 'all';
