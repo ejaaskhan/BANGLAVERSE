@@ -522,7 +522,7 @@ export function CascadingLocationSelector({
       setRuralDeepPlaces([]);
       return;
     }
-    const villageParent = value.ward_id || value.union_id;
+    const villageParent = value.union_id || value.ward_id;
     const localityParent = value.union_id || value.upazila_id;
     let active = true;
     setBusy('ruralDeep', true);
