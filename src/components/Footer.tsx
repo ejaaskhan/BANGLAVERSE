@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { RotateCcw } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from '../contexts/LanguageContext'; import { useAuth } from '../hooks/useAuth';
 import { MODULES } from '../data/modules';
 import { BrandLogo } from './BrandLogo';
 
@@ -9,7 +9,7 @@ interface FooterProps {
 }
 
 export function Footer({ onReplaySplash }: FooterProps) {
-  const { language, setLanguage, t, pick } = useLanguage();
+  const { language, setLanguage, t, pick } = useLanguage(); const { user, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -150,16 +150,8 @@ export function Footer({ onReplaySplash }: FooterProps) {
               {t.footer.accountTitle}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link to="/login" className="transition-colors hover:text-white">
-                  {t.footer.loginLink}
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="transition-colors hover:text-white">
-                  {t.footer.registerLink}
-                </Link>
-              </li>
+              <li>{user ? <button type="button" onClick={() => void signOut()} className="transition-colors hover:text-white">{language === 'bn' ? 'লগআউট' : 'Logout'}</button> : <Link to="/login" className="transition-colors hover:text-white">{t.footer.loginLink}</Link>}</li>
+              {!user && <li><Link to="/register" className="transition-colors hover:text-white">{t.footer.registerLink}</Link></li>}
               <li>
                 <Link to="/dashboard" className="transition-colors hover:text-white">
                   {t.footer.dashboardLink}
