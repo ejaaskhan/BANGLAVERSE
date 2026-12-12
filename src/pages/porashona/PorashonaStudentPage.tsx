@@ -88,7 +88,7 @@ export function PorashonaStudentPage() {
   };
 
   const completionPct =
-    totalLessons > 0 ? Math.min(100, Math.round((completedIds.length / totalLessons) * 100)) : 0;
+    Math.min(100, Math.round((completedIds.length / (totalLessons || 38)) * 100));
 
   return (
     <PorashonaShell> <SampleDataNotice source="sample" />
