@@ -110,7 +110,7 @@ interface LocationMemoryIndex {
   importLogs: LocationImportLogRecord[];
 }
 
-let cachedIndex: LocationMemoryIndex | null = null;
+let cachedIndex: LocationMemoryIndex | null = null; let supabaseOverlayRecords: LocationRecord[] = []; let supabaseOverlayLoadedAt = 0; let supabaseOverlayInFlight: Promise<void> | null = null;
 
 function readOverrides(): AdminOverridesStore {
   try {
@@ -130,8 +130,8 @@ function readOverrides(): AdminOverridesStore {
 }
 
 function writeOverrides(store: AdminOverridesStore): void {
-  fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
-  fs.writeFileSync(OVERRIDES_PATH, JSON.stringify(store, null, 2));
+  try { fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
+  fs.writeFileSync(OVERRIDES_PATH, JSON.stringify(store, null, 2)); } catch { /* Vercel serverless FS is ephemeral/read-only; Supabase is the source of truth */ }
 }
 
 function loadIndex(forceReload = false): LocationMemoryIndex {
@@ -157,7 +157,7 @@ function loadIndex(forceReload = false): LocationMemoryIndex {
   }
 
   const addRec = (raw: LocationRecord) => {
-    if (deletedSet.has(raw.id)) return;
+    if (deletedSet.has(raw.id)) return; const existingRec = byId.get(raw.id); if (existingRec) { const lvlList = byLevel.get(existingRec.administrative_level); if (lvlList) { const ix = lvlList.findIndex((r) => r.id === raw.id); if (ix >= 0) lvlList.splice(ix, 1); } }
     const patch = overrides.updated[raw.id];
     const rec: LocationRecord = patch ? { ...raw, ...patch, id: raw.id } : raw;
     byId.set(rec.id, rec);
@@ -190,7 +190,7 @@ function loadIndex(forceReload = false): LocationMemoryIndex {
     addRec(addedRow);
   }
 
-  // Sort every level cleanly by English name (with numeric ward ordering for wards)
+  for (const overlayRow of supabaseOverlayRecords) { addRec(overlayRow); } // Sort every level cleanly by English name (with numeric ward ordering for wards)
   for (const [lvl, list] of byLevel.entries()) {
     list.sort((a, b) => {
       if (lvl === 'ward') {
@@ -388,9 +388,9 @@ function buildSelectionForRecord(
   return { path_bn, path_en, branch, selection };
 }
 
-export async function getLocationStats(
+export async function refreshSupabaseOverlay(supabaseAdmin?: SupabaseClient | null): Promise<void> { if (!supabaseAdmin) return; if (Date.now() - supabaseOverlayLoadedAt < 300000) return; if (supabaseOverlayInFlight) return supabaseOverlayInFlight; supabaseOverlayInFlight = (async () => { const tables = [['wards', 'ward'], ['mouzas', 'mouza'], ['villages', 'village'], ['mahallas', 'mahalla']] as const; const records: LocationRecord[] = []; for (const [table, level] of tables) { for (let from = 0; ; from += 1000) { const { data, error } = await supabaseAdmin.from(table).select('*').eq('is_active', true).range(from, from + 999); if (error || !data?.length) break; for (const row of data as any[]) { const parentId = level === 'ward' ? (row.union_id || row.municipality_id || row.city_corporation_id || row.thana_id || null) : level === 'mahalla' ? (row.ward_id || row.thana_id || row.city_corporation_id || row.municipality_id || null) : (row.mouza_id || row.ward_id || row.union_id || row.upazila_id || null); records.push({ id: row.id, administrative_level: level, name_bn: row.name_bn, name_en: row.name_en, aliases: row.aliases ?? undefined, parent_id: parentId, division_id: row.division_id ?? null, district_id: row.district_id ?? null, upazila_id: row.upazila_id ?? null, city_corporation_id: row.city_corporation_id ?? null, municipality_id: row.municipality_id ?? null, thana_id: row.thana_id ?? null, union_id: row.union_id ?? null, ward_id: row.ward_id ?? null, mouza_id: row.mouza_id ?? null, branch: row.branch ?? undefined, bbs_code: row.bbs_code ?? null, postcode: row.postcode ?? null, ward_number: row.ward_number ?? null, location_type: row.location_type ?? null, is_active: row.is_active !== false, verification_status: row.verification_status ?? null, source_id: null, import_batch_id: row.import_batch_id ?? null, last_verified_at: row.last_verified_at ?? null } as LocationRecord); } if (data.length < 1000) break; } } supabaseOverlayRecords = records; supabaseOverlayLoadedAt = Date.now(); cachedIndex = null; })().catch(() => { supabaseOverlayLoadedAt = Date.now(); }).finally(() => { supabaseOverlayInFlight = null; }); return supabaseOverlayInFlight; } export async function getLocationStats(
   supabaseAdmin?: SupabaseClient | null,
-): Promise<LocationStatsResponse> {
+): Promise<LocationStatsResponse> { await refreshSupabaseOverlay(supabaseAdmin);
   const idx = loadIndex();
   let supabaseTablesLive = false;
 
