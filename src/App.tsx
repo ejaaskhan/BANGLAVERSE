@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { HomePage } from './pages/HomePage';
+import { HomePage } from './pages/HomePage'; const NotFoundPage = () => (<main className="mx-auto max-w-3xl px-4 py-20 text-center"><p className="text-6xl font-bold text-emerald-700">404</p><h1 className="mt-4 text-2xl font-bold">পৃষ্ঠাটি পাওয়া যায়নি</h1><p className="mt-2 text-slate-600">Page not found. আপনি যে পৃষ্ঠাটি খুঁজছেন তা নেই বা সরানো হয়েছে।</p><Link to="/" className="mt-6 inline-block rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white">হোমে ফিরুন / Back to home</Link></main>);
 import { ModuleDetailPage } from './pages/ModuleDetailPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -281,7 +281,7 @@ export default function App() {
                   }
                 />
 
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </main>
             <Footer onReplaySplash={handleReplaySplash} />
