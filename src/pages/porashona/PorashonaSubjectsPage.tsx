@@ -37,7 +37,7 @@ export function PorashonaSubjectsPage() {
   const bn = language === 'bn';
 
   const initialGrade = Number(searchParams.get('grade') || 7);
-  const initialSubject = searchParams.get('subject') || '';
+  const initialSubject = searchParams.get('subject') || (searchParams.get('grade') ? '' : 'subj-c7-ban');
 
   const [catalog, setCatalog] = useState<PorashonaCatalogBundle | null>(null);
   const [selectedGrade, setSelectedGrade] = useState<number>(
