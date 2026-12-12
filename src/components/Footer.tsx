@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { RotateCcw } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext'; import { useAuth } from '../hooks/useAuth';
+import { useLanguage } from '../contexts/LanguageContext'; import { useAuth } from '../contexts/AuthContext';
 import { MODULES } from '../data/modules';
 import { BrandLogo } from './BrandLogo';
 
