@@ -30,7 +30,7 @@ export function ModerationConsolePanel() {
   const { language, pick } = useLanguage();
   const bn = language === 'bn';
 
-  const isAuthorized = roles.includes('admin') || roles.includes('moderator');
+  const isAuthorized = roles.includes('admin') || roles.includes('super_admin') || roles.includes('moderator');
 
   const [tab, setTab] = useState<ModTab>('services');
   const [loading, setLoading] = useState(true);
