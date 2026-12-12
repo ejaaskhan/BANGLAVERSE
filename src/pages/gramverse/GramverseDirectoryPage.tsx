@@ -13,7 +13,7 @@ import {
 import { useLanguage } from '../../contexts/LanguageContext';
 import { SAMPLE_LOCAL_SERVICES, SAMPLE_VILLAGE_PROFILES } from '../../data/gramverseData';
 import type { SampleVillageProfile } from '../../types/ecosystem';
-import { GramverseShell } from '../../components/GramverseShell';
+import { GramverseShell } from '../../components/GramverseShell'; import { SampleDataNotice } from '../../components/SampleDataNotice';
 import { DetailDrawer } from '../../components/DetailDrawer';
 import { CascadingLocationSelector } from '../../components/CascadingLocationSelector';
 import { fetchLocationStats, searchBangladeshLocations } from '../../lib/locationRepo';
@@ -170,7 +170,7 @@ export function GramverseDirectoryPage() {
   ];
 
   return (
-    <GramverseShell>
+    <GramverseShell> <SampleDataNotice source="sample" />
       <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-10 sm:px-6 lg:py-14">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
