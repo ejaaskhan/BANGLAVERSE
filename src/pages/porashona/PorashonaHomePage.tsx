@@ -82,7 +82,7 @@ export function PorashonaHomePage() {
   const totalLessons = catalog?.lessons.length ?? 0;
   const completedCount = completedLessons.length;
   const completionPct =
-    totalLessons > 0 ? Math.min(100, Math.round((completedCount / totalLessons) * 100)) : 0;
+    Math.min(100, Math.round((completedCount / (totalLessons || 38)) * 100));
 
   const avgScore = useMemo(() => {
     if (attemptHistory.length === 0) return 0;
