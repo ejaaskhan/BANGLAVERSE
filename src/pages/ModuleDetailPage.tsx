@@ -42,7 +42,7 @@ export function ModuleDetailPage() {
   const otherModules = MODULES.filter((m) => m.slug !== moduleData.slug);
   const activePhase = moduleData.roadmap[selectedPhaseIndex] ?? moduleData.roadmap[0];
 
-  const handleInterestSubmit = (e: React.FormEvent) => {
+  const handleInterestSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setInterestError(null);
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
