@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Bell, MapPin, Search, Sprout } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
-  SAMPLE_LOCATIONS,
+
   SERVICE_CATEGORY_LABELS,
 } from '../../data/gramverseData';
 import {
@@ -30,7 +30,7 @@ export function GramverseHomePage() {
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedUpazila, setSelectedUpazila] = useState('');
   const [selectedUnion, setSelectedUnion] = useState('');
-  const [selectedVillage, setSelectedVillage] = useState('');
+  const [selectedVillage, setSelectedVillage] = useState(''); const [districtOptions, setDistrictOptions] = useState<any[]>([]); const [upazilaOptions, setUpazilaOptions] = useState<any[]>([]); const [unionOptions, setUnionOptions] = useState<any[]>([]); const [villageOptions, setVillageOptions] = useState<any[]>([]); const [locationsLoading, setLocationsLoading] = useState(false); useEffect(() => { let cancelled = false; const load = async (level: string, parentId: string, setter: (items: any[]) => void) => { if (level !== 'district' && !parentId) { setter([]); return; } setLocationsLoading(true); try { const params = new URLSearchParams({ level, pageSize: '200' }); if (parentId) params.set('parentId', parentId); const res = await fetch('/api/locations/children?' + params.toString()); const data = await res.json(); if (!cancelled) setter(Array.isArray(data.items) ? data.items : []); } catch { if (!cancelled) setter([]); } finally { if (!cancelled) setLocationsLoading(false); } }; load('district', '', setDistrictOptions); load('upazila', selectedDistrict, setUpazilaOptions); load('union', selectedUpazila, setUnionOptions); load('village', selectedUnion, setVillageOptions); return () => { cancelled = true; }; }, [selectedDistrict, selectedUpazila, selectedUnion]); const LOCATION_OPTIONS = [...districtOptions, ...upazilaOptions, ...unionOptions, ...villageOptions].map((item: any) => ({ id: item.id, parentId: item.parent_id ?? item.parentId ?? null, level: item.level, name: { bn: item.name_bn || item.name_en, en: item.name_en || item.name_bn } }));
   const [keyword, setKeyword] = useState('');
 
   const [services, setServices] = useState<LocalServiceItem[]>([]);
@@ -53,29 +53,29 @@ export function GramverseHomePage() {
   }, []);
 
   const districts = useMemo(
-    () => SAMPLE_LOCATIONS.filter((l) => l.level === 'district'),
-    []
+    () => LOCATION_OPTIONS.filter((l) => l.level === 'district'),
+    [LOCATION_OPTIONS]
   );
   const upazilas = useMemo(
     () =>
-      SAMPLE_LOCATIONS.filter(
+      LOCATION_OPTIONS.filter(
         (l) => l.level === 'upazila' && (!selectedDistrict || l.parentId === selectedDistrict)
       ),
-    [selectedDistrict]
+    [selectedDistrict, LOCATION_OPTIONS]
   );
   const unions = useMemo(
     () =>
-      SAMPLE_LOCATIONS.filter(
+      LOCATION_OPTIONS.filter(
         (l) => l.level === 'union' && (!selectedUpazila || l.parentId === selectedUpazila)
       ),
-    [selectedUpazila]
+    [selectedUpazila, LOCATION_OPTIONS]
   );
   const villages = useMemo(
     () =>
-      SAMPLE_LOCATIONS.filter(
+      LOCATION_OPTIONS.filter(
         (l) => l.level === 'village' && (!selectedUnion || l.parentId === selectedUnion)
       ),
-    [selectedUnion]
+    [selectedUnion, LOCATION_OPTIONS]
   );
 
   const handleSearch = (e: React.FormEvent) => {
@@ -83,7 +83,7 @@ export function GramverseHomePage() {
     const params = new URLSearchParams();
     const chosenNodeId = selectedVillage || selectedUnion || selectedUpazila || selectedDistrict;
     if (chosenNodeId) {
-      const node = SAMPLE_LOCATIONS.find((l) => l.id === chosenNodeId);
+      const node = LOCATION_OPTIONS.find((l) => l.id === chosenNodeId);
       if (node) params.set('location', node.name.en);
     }
     if (keyword.trim()) params.set('q', keyword.trim());
@@ -124,7 +124,7 @@ export function GramverseHomePage() {
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                   <select
                     aria-label={bn ? 'জেলা নির্বাচন করুন' : 'Select district'}
-                    value={selectedDistrict}
+                    value={selectedDistrict} disabled={locationsLoading}
                     onChange={(e) => {
                       setSelectedDistrict(e.target.value);
                       setSelectedUpazila('');
@@ -143,7 +143,7 @@ export function GramverseHomePage() {
 
                   <select
                     aria-label={bn ? 'উপজেলা নির্বাচন করুন' : 'Select upazila'}
-                    value={selectedUpazila}
+                    value={selectedUpazila} disabled={locationsLoading || !selectedDistrict}
                     onChange={(e) => {
                       setSelectedUpazila(e.target.value);
                       setSelectedUnion('');
@@ -161,7 +161,7 @@ export function GramverseHomePage() {
 
                   <select
                     aria-label={bn ? 'ইউনিয়ন নির্বাচন করুন' : 'Select union'}
-                    value={selectedUnion}
+                    value={selectedUnion} disabled={locationsLoading || !selectedUpazila}
                     onChange={(e) => {
                       setSelectedUnion(e.target.value);
                       setSelectedVillage('');
@@ -178,7 +178,7 @@ export function GramverseHomePage() {
 
                   <select
                     aria-label={bn ? 'গ্রাম নির্বাচন করুন' : 'Select village'}
-                    value={selectedVillage}
+                    value={selectedVillage} disabled={locationsLoading || !selectedUnion}
                     onChange={(e) => setSelectedVillage(e.target.value)}
                     className="min-h-[42px] rounded-lg border border-white/15 bg-[#0C2240] px-3 text-xs text-white focus:border-[#06B6D4] focus:outline-none"
                   >
