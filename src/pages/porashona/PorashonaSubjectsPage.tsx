@@ -41,7 +41,7 @@ export function PorashonaSubjectsPage() {
 
   const [catalog, setCatalog] = useState<PorashonaCatalogBundle | null>(null);
   const [selectedGrade, setSelectedGrade] = useState<number>(
-    Number.isFinite(initialGrade) && initialGrade >= 1 && initialGrade <= 10 ? initialGrade : 10,
+    Number.isFinite(initialGrade) && initialGrade >= 1 && initialGrade <= 10 ? initialGrade : 7,
   );
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(initialSubject);
   const [selectedChapterId, setSelectedChapterId] = useState<string>('');
