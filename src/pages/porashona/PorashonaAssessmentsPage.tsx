@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
-import { PorashonaShell } from '../../components/PorashonaShell';
+import { PorashonaShell } from '../../components/PorashonaShell'; import { SampleDataNotice } from '../../components/SampleDataNotice';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
   fetchPublicQuizzes,
@@ -168,7 +168,7 @@ export function PorashonaAssessmentsPage() {
   };
 
   return (
-    <PorashonaShell>
+    <PorashonaShell> <SampleDataNotice source={quizSource === 'supabase' ? 'supabase' : 'sample'} />
       <div className="mx-auto max-w-[1200px] space-y-6 px-4 py-8 sm:px-6">
         {/* Header */}
         <div className="rounded-xl border border-slate-200 bg-white p-6">
