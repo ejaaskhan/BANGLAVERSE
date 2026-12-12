@@ -43,7 +43,7 @@ export function DoctorKhanaAdminPage() {
   const isAuthorizedAdmin =
     !isSupabaseConfigured ||
     roles.includes('admin') ||
-    roles.includes('moderator');
+    roles.includes('moderator') || roles.includes('super_admin');
 
   const [activeTab, setActiveTab] = useState<AdminTab>('doctors');
   const [doctors, setDoctors] = useState<DoctorRecord[]>([]);
