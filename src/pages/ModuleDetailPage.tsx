@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { getModuleBySlug, MODULES } from '../data/modules';
+import { getModuleBySlug, MODULES } from '../data/modules'; import { supabase } from '../lib/supabase';
 
 export function ModuleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -12,7 +12,7 @@ export function ModuleDetailPage() {
   const [selectedPhaseIndex, setSelectedPhaseIndex] = useState(0);
   const [interestEmail, setInterestEmail] = useState('');
   const [interestError, setInterestError] = useState<string | null>(null);
-  const [interestSubmitted, setInterestSubmitted] = useState(false);
+  const [interestSubmitted, setInterestSubmitted] = useState(false); const [interestSubmitting, setInterestSubmitting] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export function ModuleDetailPage() {
       setInterestError(t.auth.validationEmail);
       return;
     }
-    setInterestSubmitted(true);
+    if (!supabase) { setInterestError(pick({ bn: 'আগ্রহ সংরক্ষণ করা যাচ্ছে না, Supabase কনফিগার করা নেই।', en: 'Cannot save your interest: Supabase is not configured.' })); return; } setInterestSubmitting(true); const { error } = await supabase.from('contact_messages').insert({ kind: 'module_interest', module_slug: moduleData.slug, name: interestEmail.trim().split('@')[0], email: interestEmail.trim(), subject: 'Module interest', message: 'Early access interest for ' + moduleData.slug }); setInterestSubmitting(false); if (error) { setInterestError(pick({ bn: 'আগ্রহ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।', en: 'Your interest could not be saved. Please try again.' })); return; } setInterestSubmitted(true);
   };
 
   return (
