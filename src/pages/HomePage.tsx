@@ -14,6 +14,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { DEMO_STATISTICS, FAQ_ITEMS, LATEST_UPDATES, MODULES } from '../data/modules';
 import type { ModuleSlug } from '../types/database';
 import { DigitalGlobe } from '../components/DigitalGlobe'; import { supabase } from '../lib/supabase';
+import { fetchAnnouncements } from '../lib/ecosystemRepo';
 
 const MODULE_ICONS: Record<ModuleSlug, React.ComponentType<{ className?: string }>> = {
   gramverse: Sprout,
@@ -31,6 +32,8 @@ interface SearchResultItem {
 }
 
 export function HomePage() {
+  const [updates, setUpdates] = useState(LATEST_UPDATES);
+  useEffect(() => { let cancelled = false; fetchAnnouncements().then((res) => { if (cancelled || res.source !== 'supabase' || res.data.length === 0) return; setUpdates(res.data.map((a) => ({ date: new Date(a.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), tag: { bn: a.moduleKey, en: a.moduleKey }, title: a.title, desc: a.body, href: a.moduleKey === 'gramverse' ? '/modules/gramverse' : a.moduleKey === 'probashi-connect' ? '/modules/probashi-connect' : '/' }))); }); return () => { cancelled = true; }; }, []);
   const { language, t, pick } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
