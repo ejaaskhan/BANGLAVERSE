@@ -5,8 +5,11 @@ import {
   SAMPLE_COMMUNITY_POSTS,
   SAMPLE_LOCAL_SERVICES,
 } from '../data/gramverseData';
-import { SAMPLE_EMBASSIES, SAMPLE_PROBASHI_COMMUNITY } from '../data/probashiData';
+import { SAMPLE_EMBASSIES, SAMPLE_PROBASHI_COMMUNITY, TOP_8_COUNTRIES } from '../data/probashiData';
+import type { CountryInfo } from '../data/probashiData';
+import { SAMPLE_AGRICULTURE_RESOURCES } from '../data/gramverseData';
 import type {
+  AgricultureResourceItem,
   AnnouncementItem,
   CommunityEventItem,
   CommunityPostItem,
@@ -275,6 +278,61 @@ export async function fetchAnnouncements(includePending = false): Promise<RepoRe
   } catch {
     return { data: SAMPLE_ANNOUNCEMENTS, source: 'sample', error: null };
   }
+}
+
+export async function fetchCountries(): Promise<RepoResult<CountryInfo[]>> {
+  if (!isSupabaseConfigured || !supabase) return { data: TOP_8_COUNTRIES, source: 'sample', error: null };
+  const { data, error } = await supabase.from('countries').select('*').eq('is_sample', false).order('name_en', { ascending: true });
+  if (error || !data || data.length === 0) return { data: TOP_8_COUNTRIES, source: 'sample', error: error?.message ?? null };
+  const countries = data.map((row: Record<string, unknown>) => ({
+    code: String(row.code ?? ''),
+    nameBn: String(row.name_bn ?? ''),
+    nameEn: String(row.name_en ?? ''),
+    flag: '',
+    regionBn: String(row.region_bn ?? ''),
+    regionEn: String(row.region_en ?? ''),
+    regionKey: String(row.region_key ?? ''),
+    currencyCode: String(row.currency_code ?? ''),
+    emergencyNumber: String(row.emergency_number ?? ''),
+    overviewBn: String(row.overview_bn ?? ''),
+    overviewEn: String(row.overview_en ?? ''),
+    passportGuideBn: String(row.passport_guide_bn ?? ''),
+    passportGuideEn: String(row.passport_guide_en ?? ''),
+    visaGuideBn: String(row.visa_guide_bn ?? ''),
+    visaGuideEn: String(row.visa_guide_en ?? ''),
+    remittanceGuideBn: String(row.remittance_guide_bn ?? ''),
+    remittanceGuideEn: String(row.remittance_guide_en ?? ''),
+    travelGuideBn: String(row.travel_guide_bn ?? ''),
+    travelGuideEn: String(row.travel_guide_en ?? ''),
+    jobSkillGuideBn: '',
+    jobSkillGuideEn: '',
+    communityTipBn: '',
+    communityTipEn: '',
+    visaTypes: [],
+    isSample: Boolean(row.is_sample),
+  })) as CountryInfo[];
+  return { data: countries, source: 'supabase', error: null };
+}
+
+export async function fetchAgricultureResources(): Promise<RepoResult<AgricultureResourceItem[]>> {
+  if (!isSupabaseConfigured || !supabase) return { data: SAMPLE_AGRICULTURE_RESOURCES, source: 'sample', error: null };
+  const { data, error } = await supabase.from('agriculture_resources').select('*').eq('moderation_status', 'approved').order('created_at', { ascending: false });
+  if (error || !data || data.length === 0) return { data: SAMPLE_AGRICULTURE_RESOURCES, source: 'sample', error: error?.message ?? null };
+  const resources = data.map((row: Record<string, unknown>) => ({
+    id: String(row.id),
+    resourceType: String(row.resource_type ?? ''),
+    seasonBn: (row.season_bn as string | null) ?? null,
+    seasonEn: (row.season_en as string | null) ?? null,
+    titleBn: String(row.title_bn ?? ''),
+    titleEn: String(row.title_en ?? ''),
+    summaryBn: String(row.summary_bn ?? ''),
+    summaryEn: String(row.summary_en ?? ''),
+    detailsBn: String(row.details_bn ?? ''),
+    detailsEn: String(row.details_en ?? ''),
+    contact: (row.contact as string | null) ?? null,
+    isSample: Boolean(row.is_sample),
+  })) as AgricultureResourceItem[];
+  return { data: resources, source: 'supabase', error: null };
 }
 
 export async function fetchEmbassyDirectory(includePending = false): Promise<RepoResult<EmbassyItem[]>> {
