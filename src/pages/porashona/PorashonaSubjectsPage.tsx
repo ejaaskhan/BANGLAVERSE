@@ -36,12 +36,12 @@ export function PorashonaSubjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const bn = language === 'bn';
 
-  const initialGrade = Number(searchParams.get('grade') || 7);
-  const initialSubject = searchParams.get('subject') || (searchParams.get('grade') ? '' : 'subj-c7-ban');
+  const initialGrade = Number(searchParams.get('grade') || 10);
+  const initialSubject = searchParams.get('subject') || (searchParams.get('grade') ? '' : '');
 
   const [catalog, setCatalog] = useState<PorashonaCatalogBundle | null>(null);
   const [selectedGrade, setSelectedGrade] = useState<number>(
-    Number.isFinite(initialGrade) && initialGrade >= 1 && initialGrade <= 10 ? initialGrade : 7,
+    Number.isFinite(initialGrade) && initialGrade >= 1 && initialGrade <= 10 ? initialGrade : 10,
   );
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(initialSubject);
   const [selectedChapterId, setSelectedChapterId] = useState<string>('');
@@ -76,7 +76,7 @@ export function PorashonaSubjectsPage() {
 
   useEffect(() => {
     if (classSubjects.length > 0 && !classSubjects.some((s) => s.id === selectedSubjectId)) {
-      setSelectedSubjectId(classSubjects[0].id);
+      setSelectedSubjectId((classSubjects.find((s) => catalog?.chapters.some((ch) => ch.subject_id === s.id)) ?? classSubjects[0]).id);
     }
   }, [classSubjects, selectedSubjectId]);
 
