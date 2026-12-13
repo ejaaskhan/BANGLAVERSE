@@ -36,7 +36,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
-const AI_MODEL = 'gemini-2.5-flash';
+const AI_MODEL = 'gemini-3.8-flash';
 const AI_RATE_LIMIT_PER_MIN = 15;
 const ADMIN_RATE_LIMIT_PER_MIN = 60;
 
