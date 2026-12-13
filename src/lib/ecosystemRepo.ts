@@ -312,16 +312,16 @@ export async function fetchAgricultureResources(): Promise<RepoResult<Agricultur
   if (error || !data || data.length === 0) return { data: SAMPLE_AGRICULTURE_RESOURCES, source: 'sample', error: error?.message ?? null };
   const resources = data.map((row: Record<string, unknown>) => ({
     id: String(row.id),
-    resourceType: String(row.resource_type ?? ''),
-    seasonBn: (row.season_bn as string | null) ?? null,
-    seasonEn: (row.season_en as string | null) ?? null,
-    titleBn: String(row.title_bn ?? ''),
-    titleEn: String(row.title_en ?? ''),
-    summaryBn: String(row.summary_bn ?? ''),
-    summaryEn: String(row.summary_en ?? ''),
-    detailsBn: String(row.details_bn ?? ''),
-    detailsEn: String(row.details_en ?? ''),
-    contact: (row.contact as string | null) ?? null,
+    resourceType: (row.resource_type as AgricultureResourceItem['resourceType']) ?? 'guide',
+    season: { bn: String(row.season_bn ?? ''), en: String(row.season_en ?? '') },
+
+    title: { bn: String(row.title_bn ?? ''), en: String(row.title_en ?? '') },
+
+    summary: { bn: String(row.summary_bn ?? ''), en: String(row.summary_en ?? '') },
+
+    sourceLabel: { bn: String(row.source_label_bn ?? ''), en: String(row.source_label_en ?? '') },
+    locationLabel: { bn: String(row.location_label_bn ?? ''), en: String(row.location_label_en ?? '') },
+
     isSample: Boolean(row.is_sample),
   })) as AgricultureResourceItem[];
   return { data: resources, source: 'supabase', error: null };
