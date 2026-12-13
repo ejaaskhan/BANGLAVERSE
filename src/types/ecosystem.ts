@@ -127,8 +127,8 @@ export interface AgricultureResourceItem {
   createdAt: string;
 }
 
-export type CountryCode = 'uae' | 'ksa' | 'uk' | 'usa' | 'my' | 'sg' | 'qa' | 'it';
-export type CountryRegionKey = 'middle_east' | 'southeast_asia' | 'europe' | 'north_america';
+export type CountryCode = string;
+export type CountryRegionKey = string;
 
 export interface CountryEmergencyContact {
   label: BilingualText;
