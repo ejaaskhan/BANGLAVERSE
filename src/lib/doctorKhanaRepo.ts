@@ -45,7 +45,7 @@ export async function fetchFacilitiesDirectory(): Promise<{
 }> {
   if (isSupabaseConfigured && supabase) {
     const [hospRes, clinRes, diagRes, svcRes] = await Promise.all([
-      supabase.from('hospitals').select('*').eq('is_published', true),
+      supabase.from('health_facilities').select('*').eq('moderation_status', 'approved'),
       supabase.from('clinics').select('*').eq('is_published', true),
       supabase.from('diagnostic_centers').select('*').eq('is_published', true),
       supabase.from('healthcare_services').select('*').eq('is_published', true),
@@ -54,7 +54,7 @@ export async function fetchFacilitiesDirectory(): Promise<{
     const combined: FacilityRecord[] = [];
     if (!hospRes.error && hospRes.data) {
       for (const h of hospRes.data) {
-        combined.push({ ...(h as unknown as FacilityRecord), category: 'hospital' });
+        combined.push({ ...(h as unknown as FacilityRecord), category: 'hospital', division: h.division ?? '', district: h.district ?? '', upazila: h.upazila ?? '', address_bn: h.address_bn ?? '', address_en: h.address_en ?? '', contact_phone: h.contact_phone ?? h.phone ?? '', emergency_capable: h.emergency_capable ?? h.is_24_7 ?? false, is_published: true, is_sample: h.is_sample ?? false });
       }
     }
     if (!clinRes.error && clinRes.data) {
@@ -107,8 +107,8 @@ export async function fetchHealthArticles(): Promise<{
     const { data, error } = await supabase
       .from('health_articles')
       .select('*')
-      .eq('moderation_status', 'published')
-      .order('reviewed_date', { ascending: false });
+      .eq('moderation_status', 'approved')
+      .order('created_at', { ascending: false });
 
     if (!error && data && data.length > 0) {
       return { articles: data as HealthArticleRecord[], source: 'supabase' };
