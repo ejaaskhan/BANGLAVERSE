@@ -19,7 +19,7 @@ import {
   adminUpdateLocation,
   buildImportTemplateCsv,
   commitLocationImport,
-  getImportLogs,
+  listLocationImportLogs,
   getLocationChildren,
   getLocationStats, refreshSupabaseOverlay,
   getUrbanBodiesForDistrict,
@@ -1144,9 +1144,15 @@ export const app = express(); async function startServer() {
     res.json(runIntegrityDiagnostics());
   });
 
-  app.get('/api/admin/locations/import-logs', adminRateLimit, requireAdminAuth, (_req: AdminRequest, res) => {
-    res.json({ logs: getImportLogs() });
-  });
+  app.get(
+    '/api/admin/locations/import-logs',
+    adminRateLimit,
+    requireAdminAuth,
+    async (req: AdminRequest, res) => {
+      const ctx = req.adminContext!;
+      res.json({ logs: await listLocationImportLogs(ctx.supabaseAdmin) });
+    },
+  );
 
   app.post(
     '/api/admin/locations/import/validate',
@@ -1219,7 +1225,9 @@ export const app = express(); async function startServer() {
         );
 
         await writeAuditLog(ctx, {
-          action: `location.import_committed:${targetLevel}`,
+          action: result.error
+            ? `location.import_failed:${targetLevel}`
+            : `location.import_committed:${targetLevel}`,
           targetType: 'location_import_logs',
           targetId: result.log.id,
           targetLabel: `${fileName} (+${result.log.inserted_count})`,
@@ -1232,6 +1240,10 @@ export const app = express(); async function startServer() {
           },
         });
 
+        if (result.error) {
+          res.status(502).json(result);
+          return;
+        }
         res.status(201).json(result);
       } catch (err: unknown) {
         res.status(400).json({
