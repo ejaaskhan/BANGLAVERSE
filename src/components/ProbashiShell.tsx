@@ -16,7 +16,7 @@ export function ProbashiShell({ children }: ProbashiShellProps) {
     { to: '/modules/probashi-connect', label: bn ? 'ওভারভিউ' : 'Overview', exact: true },
     {
       to: '/modules/probashi-connect/countries',
-      label: bn ? 'দেশ ও দূতাবাস (৮)' : 'Countries & Embassies (8)',
+      label: bn ? 'দেশ ও দূতাবাস (২০)' : 'Countries & Embassies (20)',
       matchPrefix: ['/modules/probashi-connect/countries', '/modules/probashi-connect/country'],
     },
     {
