@@ -13,7 +13,14 @@ export type HealthArticleCategory =
   | 'maternal_child'
   | 'nutrition'
   | 'first_aid'
-  | 'public_health';
+  | 'public_health'
+  | 'dengue'
+  | 'diabetes'
+  | 'maternal'
+  | 'child_health'
+  | 'mental_health'
+  | 'heart'
+  | 'respiratory';
 
 export type AppointmentStatus =
   | 'pending_confirmation'
