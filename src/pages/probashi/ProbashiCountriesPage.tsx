@@ -93,7 +93,7 @@ export function ProbashiCountriesPage() {
   };
 
   const regions: { key: typeof regionFilter; label: string }[] = [
-    { key: 'all', label: bn ? 'সব অঞ্চল (৮)' : 'All Regions (8)' },
+    { key: 'all', label: bn ? `সব অঞ্চল (${countries.length.toLocaleString('bn-BD')})` : `All Regions (${countries.length})` },
     { key: 'Middle East', label: bn ? 'মধ্যপ্রাচ্য' : 'Middle East' },
     { key: 'Europe', label: bn ? 'ইউরোপ' : 'Europe' },
     { key: 'Southeast Asia', label: bn ? 'দক্ষিণ-পূর্ব এশিয়া' : 'Southeast Asia' },
