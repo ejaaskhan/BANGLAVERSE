@@ -17,6 +17,17 @@ export function GramverseAgriculturePage() {
   const { language, pick } = useLanguage();
   const bn = language === 'bn';
   const [tab, setTab] = useState<AgriTab>('all');
+  const [resources, setResources] = useState<AgricultureResourceItem[]>(SAMPLE_AGRICULTURE_RESOURCES);
+  const [resourcesSource, setResourcesSource] = useState<'supabase' | 'sample'>('sample');
+  useEffect(() => {
+    let cancelled = false;
+    void fetchAgricultureResources().then((result) => {
+      if (cancelled) return;
+      setResources(result.data);
+      setResourcesSource(result.source);
+    });
+    return () => { cancelled = true; };
+  }, []);
   const [query, setQuery] = useState('');
   const [activeResource, setActiveResource] = useState<AgricultureResourceItem | null>(null);
 
@@ -40,13 +51,13 @@ export function GramverseAgriculturePage() {
 
   const filteredResources = useMemo(() => {
     if (tab === 'services') return [];
-    return SAMPLE_AGRICULTURE_RESOURCES.filter((r) => {
+    return resources.filter((r) => {
       if (tab !== 'all' && r.resourceType !== tab) return false;
       if (!normalizedQuery) return true;
       const hay = `${r.title.bn} ${r.title.en} ${r.summary.bn} ${r.summary.en} ${r.season?.bn ?? ''} ${r.season?.en ?? ''} ${r.locationLabel?.bn ?? ''} ${r.locationLabel?.en ?? ''}`.toLowerCase();
       return hay.includes(normalizedQuery);
     });
-  }, [tab, normalizedQuery]);
+  }, [resources, tab, normalizedQuery]);
 
   const tabs: { key: AgriTab; label: string }[] = [
     { key: 'all', label: bn ? 'সব তথ্য' : 'All Resources' },
@@ -73,6 +84,7 @@ export function GramverseAgriculturePage() {
   return (
     <GramverseShell>
       <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-10 sm:px-6 lg:py-14">
+        <SampleDataNotice source={resourcesSource} />
         <div>
           <p className="text-xs font-semibold text-[#006A4E]">
             {bn ? 'গ্রামভার্স কৃষি সহায়তা' : 'GRAMVERSE Agriculture Hub'}
