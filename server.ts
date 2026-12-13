@@ -36,7 +36,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
-const AI_MODEL = 'gemini-4-hydrogen';
+const AI_MODEL = 'gemini-2.5-flash';
 const AI_RATE_LIMIT_PER_MIN = 15;
 const ADMIN_RATE_LIMIT_PER_MIN = 60;
 
@@ -364,16 +364,65 @@ export const app = express(); async function startServer() {
     bucketName: 'bangladesh-locations',
   });
 
+  const quizSubmitRateLimit = createRateLimiter({
+    windowMs: 60_000,
+    maxRequests: 60,
+    bucketName: 'porashona-quiz-submit',
+  });
+
+  const statusRateLimit = createRateLimiter({
+    windowMs: 60_000,
+    maxRequests: 120,
+    bucketName: 'system-status',
+  });
+
+  // JSON error handler: malformed JSON and any other request error must
+  // return JSON, never Express's default HTML error page.
+  const jsonErrorHandler = (
+    err: any,
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+  ): void => {
+    if (!err) {
+      next();
+      return;
+    }
+    const status = err.status ?? err.statusCode;
+    if (
+      err.type === 'entity.parse.failed' ||
+      err instanceof SyntaxError ||
+      status === 400
+    ) {
+      res.status(400).json({ error: 'Invalid request body.' });
+      return;
+    }
+    if (typeof status === 'number' && status >= 400 && status < 500) {
+      res.status(status).json({ error: 'Invalid request body.' });
+      return;
+    }
+    res.status(500).json({ error: 'Internal server error.' });
+  };
+  app.use(jsonErrorHandler);
+
   // ---------------------------------------------------------------------------
   // SYSTEM RUNTIME STATUS (NON-SECRET HONEST CONFIGURATION REPORT)
   // ---------------------------------------------------------------------------
-  app.get('/api/system/status', (_req, res) => {
-    const geminiConfigured = Boolean(getConfiguredApiKey());
-    const clientUrlCheck = normalizeSupabaseUrl(process.env.VITE_SUPABASE_URL);
-    const clientKeyCheck = validateFrontendSupabaseKey(
-      process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY,
-    );
-    const supabaseClientConfigured = clientUrlCheck.valid && clientKeyCheck.valid;
+  app.get('/api/system/status', statusRateLimit, (_req, res) => {
+      const geminiConfigured = Boolean(getConfiguredApiKey());
+      const clientUrlCheck = normalizeSupabaseUrl(
+        process.env.VITE_SUPABASE_URL ||
+          process.env.SUPABASE_URL ||
+          process.env.NEXT_PUBLIC_SUPABASE_URL,
+      );
+      const clientKeyCheck = validateFrontendSupabaseKey(
+        process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+          process.env.VITE_SUPABASE_ANON_KEY ||
+          process.env.SUPABASE_ANON_KEY ||
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+          process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+      );
+      const supabaseClientConfigured = clientUrlCheck.valid && clientKeyCheck.valid;
     const supabaseAdminConfigured = Boolean(getSupabaseServerUrl() && getSupabaseServiceRoleKey());
     const emailConfigured = Boolean((process.env.RESEND_API_KEY || '').trim());
     const pushConfigured = Boolean(
@@ -467,23 +516,46 @@ export const app = express(); async function startServer() {
   app.get('/api/admin/users', adminRateLimit, requireAdminAuth, async (req: AdminRequest, res) => {
     const ctx = req.adminContext!;
     try {
-      const [profilesRes, rolesRes] = await Promise.all([
-        ctx.supabaseAdmin
-          .from('profiles')
-          .select('id, full_name, display_name, district, preferred_language, created_at')
-          .order('created_at', { ascending: false })
-          .limit(100),
-        ctx.supabaseAdmin.from('user_roles').select('user_id, role'),
+      // Paginate past the 1000-row PostgREST cap for both tables.
+      const profiles: any[] = [];
+      const roleRows: any[] = [];
+      await Promise.all([
+        (async () => {
+          for (let from = 0; ; from += 1000) {
+            const { data, error } = await ctx.supabaseAdmin
+              .from('profiles')
+              .select('id, full_name, display_name, district, preferred_language, created_at')
+              .order('created_at', { ascending: false })
+              .order('id', { ascending: true })
+              .range(from, from + 999);
+            if (error) throw error;
+            profiles.push(...(data || []));
+            if (!data || data.length < 1000) break;
+          }
+        })(),
+        (async () => {
+          for (let from = 0; ; from += 1000) {
+            const { data, error } = await ctx.supabaseAdmin
+              .from('user_roles')
+              .select('user_id, role')
+              .order('user_id', { ascending: true })
+              .order('role', { ascending: true })
+              .range(from, from + 999);
+            if (error) throw error;
+            roleRows.push(...(data || []));
+            if (!data || data.length < 1000) break;
+          }
+        })(),
       ]);
 
       const rolesMap = new Map<string, string[]>();
-      for (const row of rolesRes.data || []) {
+      for (const row of roleRows) {
         const list = rolesMap.get(row.user_id) || [];
         list.push(String(row.role));
         rolesMap.set(row.user_id, list);
       }
 
-      const users = (profilesRes.data || []).map((p) => ({
+      const users = profiles.map((p) => ({
         ...p,
         email: '',
         roles: rolesMap.get(p.id) || ['citizen'],
@@ -536,7 +608,7 @@ export const app = express(); async function startServer() {
             .from('user_roles')
             .upsert({ user_id: targetUserId, role, assigned_by: ctx.userId }, { onConflict: 'user_id,role' });
           if (error) {
-            res.status(400).json({ error: error.message });
+            res.status(400).json({ error: 'Request failed. Please try again.' });
             return;
           }
         } else {
@@ -546,7 +618,7 @@ export const app = express(); async function startServer() {
             .eq('user_id', targetUserId)
             .eq('role', role);
           if (error) {
-            res.status(400).json({ error: error.message });
+            res.status(400).json({ error: 'Request failed. Please try again.' });
             return;
           }
         }
@@ -594,7 +666,7 @@ export const app = express(); async function startServer() {
       );
 
       if (error) {
-        res.status(400).json({ error: error.message });
+        res.status(400).json({ error: 'Request failed. Please try again.' });
         return;
       }
 
@@ -655,7 +727,7 @@ export const app = express(); async function startServer() {
       if (recipients.length > 0) {
         const { error } = await ctx.supabaseAdmin.from('notifications').insert(recipients);
         if (error) {
-          res.status(400).json({ error: error.message });
+          res.status(400).json({ error: 'Request failed. Please try again.' });
           return;
         }
       }
@@ -676,7 +748,7 @@ export const app = express(); async function startServer() {
   // ---------------------------------------------------------------------------
   // PORASHONA 360 — AI LEARNING ASSISTANT ROUTES (SERVER-SIDE + RATE LIMITED)
   // ---------------------------------------------------------------------------
-  app.get('/api/porashona/ai/status', (_req, res) => {
+  app.get('/api/porashona/ai/status', statusRateLimit, (_req, res) => {
     const configured = Boolean(getConfiguredApiKey());
     res.json({
       configured,
@@ -888,7 +960,7 @@ export const app = express(); async function startServer() {
     res.json(quizData);
   });
 
-  app.post('/api/porashona/quizzes/:id/submit', (req, res) => {
+  app.post('/api/porashona/quizzes/:id/submit', quizSubmitRateLimit, (req, res) => {
     const body = req.body as { answers?: Record<string, number>; durationSeconds?: number } | undefined;
     const answers = body?.answers && typeof body.answers === 'object' ? body.answers : {};
     const durationSeconds = typeof body?.durationSeconds === 'number' ? body.durationSeconds : 0;
@@ -969,7 +1041,8 @@ export const app = express(); async function startServer() {
     res.json(searchLocations({ q, level, branch, page, pageSize, includeInactive: false }));
   });
 
-  app.get('/api/locations/resolve/:id', locationReadRateLimit, (req, res) => {
+  app.get('/api/locations/resolve/:id', locationReadRateLimit, async (req, res) => {
+      await refreshSupabaseOverlay(createSupabaseAdminClient());
     const id = String(req.params.id || '').trim();
     const resolved = resolveLocationById(id);
     if (!resolved) {
@@ -979,8 +1052,12 @@ export const app = express(); async function startServer() {
     res.json(resolved);
   });
 
-  app.post('/api/locations/resolve-selection', locationReadRateLimit, (req, res) => {
-    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+  app.post(
+    '/api/locations/resolve-selection',
+    locationReadRateLimit,
+    async (req, res) => {
+      await refreshSupabaseOverlay(createSupabaseAdminClient());
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
     const result = resolveSelectionSummary(body);
     if (!result.valid) {
       res.status(400).json({ error: result.error || 'Invalid location selection.' });
@@ -1007,7 +1084,13 @@ export const app = express(); async function startServer() {
   // ---------------------------------------------------------------------------
   // ADMIN LOCATION MANAGEMENT ROUTES (STRICT SERVER-SIDE RBAC + AUDIT LOGGED)
   // ---------------------------------------------------------------------------
-  app.get('/api/admin/locations', adminRateLimit, requireAdminAuth, (req: AdminRequest, res) => {
+  app.get(
+    '/api/admin/locations',
+    adminRateLimit,
+    requireAdminAuth,
+    async (req: AdminRequest, res) => {
+      const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
     const level = req.query.level;
     if (!isLocationLevel(level)) {
       res.status(400).json({ error: 'Valid administrative level is required.' });
@@ -1034,7 +1117,8 @@ export const app = express(); async function startServer() {
   });
 
   app.post('/api/admin/locations', adminRateLimit, requireAdminAuth, async (req: AdminRequest, res) => {
-    const ctx = req.adminContext!;
+      const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
     const body = (req.body || {}) as Record<string, unknown>;
     if (!isLocationLevel(body.administrative_level)) {
       res.status(400).json({ error: 'Valid administrative_level is required.' });
@@ -1085,7 +1169,8 @@ export const app = express(); async function startServer() {
   });
 
   app.patch('/api/admin/locations/:id', adminRateLimit, requireAdminAuth, async (req: AdminRequest, res) => {
-    const ctx = req.adminContext!;
+      const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
     const id = String(req.params.id || '').trim();
     const body = (req.body || {}) as Record<string, unknown>;
 
@@ -1140,7 +1225,9 @@ export const app = express(); async function startServer() {
     res.json({ record: result.record });
   });
 
-  app.get('/api/admin/locations/integrity', adminRateLimit, requireAdminAuth, (_req: AdminRequest, res) => {
+  app.get('/api/admin/locations/integrity', adminRateLimit, requireAdminAuth, async (req: AdminRequest, res) => {
+      const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
     res.json(runIntegrityDiagnostics());
   });
 
@@ -1159,6 +1246,8 @@ export const app = express(); async function startServer() {
     adminRateLimit,
     requireAdminAuth,
     async (req: AdminRequest, res) => {
+      const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
       const body = (req.body || {}) as Record<string, unknown>;
       const fileFormat =
         body.fileFormat === 'csv' || body.fileFormat === 'xlsx' || body.fileFormat === 'json'
@@ -1198,6 +1287,7 @@ export const app = express(); async function startServer() {
     requireAdminAuth,
     async (req: AdminRequest, res) => {
       const ctx = req.adminContext!;
+      await refreshSupabaseOverlay(ctx.supabaseAdmin);
       const body = (req.body || {}) as Record<string, unknown>;
       const fileFormat =
         body.fileFormat === 'csv' || body.fileFormat === 'xlsx' || body.fileFormat === 'json'
@@ -1286,6 +1376,10 @@ export const app = express(); async function startServer() {
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
+
+  // ---------------------------------------------------------------------------
+  // Final JSON error handler for any route error (no HTML error pages).
+  app.use(jsonErrorHandler);
 
   // ---------------------------------------------------------------------------
   // VITE DEV MIDDLEWARE OR PRODUCTION STATIC BUNDLE
