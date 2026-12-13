@@ -91,7 +91,7 @@ export async function fetchFacilitiesDirectory(): Promise<{
       }
     }
 
-    for (const f of combined) { const r = f as unknown as Record<string, unknown>; if (!Array.isArray(r.services_bn)) r.services_bn = r.services_bn ? [r.services_bn] : []; if (!Array.isArray(r.services_en)) r.services_en = r.services_en ? [r.services_en] : []; if (!r.division) r.division = r.district ?? ''; }
+    for (const f of combined) { const r = f as unknown as Record<string, unknown>; if (!Array.isArray(r.services_bn)) r.services_bn = r.services_bn ? [r.services_bn] : []; if (!Array.isArray(r.services_en)) r.services_en = r.services_en ? [r.services_en] : []; if (!r.division) r.division = r.district ?? ''; if (typeof r.latitude !== 'number') r.latitude = null; if (typeof r.longitude !== 'number') r.longitude = null; if (!r.verification_status) r.verification_status = 'unverified'; if (!r.operating_hours_bn) r.operating_hours_bn = r.opening_hours_bn ?? ''; if (!r.operating_hours_en) r.operating_hours_en = r.opening_hours_en ?? ''; if (r.hours_verified === undefined) r.hours_verified = false; if (!r.contact_phone) r.contact_phone = r.phone ?? ''; if (!r.upazila) r.upazila = ''; }
     if (combined.length > 0) {
       return { facilities: combined, source: 'supabase' };
     }
