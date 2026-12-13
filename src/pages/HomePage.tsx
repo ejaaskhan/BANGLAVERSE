@@ -33,7 +33,7 @@ interface SearchResultItem {
 
 export function HomePage() {
   const [updates, setUpdates] = useState(LATEST_UPDATES);
-  useEffect(() => { let cancelled = false; fetchAnnouncements().then((res) => { if (cancelled || res.source !== 'supabase' || res.data.length === 0) return; setUpdates(res.data.map((a) => ({ date: new Date(a.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), tag: { bn: a.moduleKey, en: a.moduleKey }, title: a.title, desc: a.body, href: a.moduleKey === 'gramverse' ? '/modules/gramverse' : a.moduleKey === 'probashi-connect' ? '/modules/probashi-connect' : '/' }))); }); return () => { cancelled = true; }; }, []);
+  useEffect(() => { let cancelled = false; fetchAnnouncements().then((res) => { if (cancelled || res.source !== 'supabase' || res.data.length === 0) return; setUpdates(res.data.map((a) => { const d = new Date(a.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); return { id: a.id, category: a.moduleKey === 'platform' ? 'platform' as const : 'modules' as const, date: { bn: d, en: d }, isDemo: false, title: a.title, summary: a.body, relatedModule: a.moduleKey === 'gramverse' ? 'gramverse' as const : a.moduleKey === 'probashi-connect' ? 'probashi-connect' as const : undefined }; })); }); return () => { cancelled = true; }; }, []);
   const { language, t, pick } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
@@ -155,9 +155,9 @@ export function HomePage() {
   }, [searchQuery, navigate, pick, t.hero.searchGroupFaq]);
 
   const filteredUpdates = useMemo(() => {
-    if (updateFilter === 'all') return LATEST_UPDATES;
-    return LATEST_UPDATES.filter((item) => item.category === updateFilter);
-  }, [updateFilter]);
+    if (updateFilter === 'all') return updates;
+    return updates.filter((item) => item.category === updateFilter);
+  }, [updateFilter, updates]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
