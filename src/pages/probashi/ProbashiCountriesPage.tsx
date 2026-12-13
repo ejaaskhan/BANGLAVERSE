@@ -5,6 +5,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { TOP_8_COUNTRIES } from '../../data/probashiData';
 import {
+  fetchCountries,
   fetchEmbassyDirectory,
   fetchSavedServices,
   toggleSavedService,
@@ -22,6 +23,8 @@ export function ProbashiCountriesPage() {
 
   const [query, setQuery] = useState('');
   const [regionFilter, setRegionFilter] = useState<'all' | 'Middle East' | 'Europe' | 'North America' | 'Southeast Asia'>('all');
+  const [countries, setCountries] = useState<CountryInfo[]>(TOP_8_COUNTRIES);
+  const [countriesSource, setCountriesSource] = useState<'supabase' | 'sample'>('sample');
   const [embassies, setEmbassies] = useState<EmbassyItem[]>([]);
   const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
   const [activeEmbassy, setActiveEmbassy] = useState<EmbassyItem | null>(null);
@@ -29,8 +32,10 @@ export function ProbashiCountriesPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    void Promise.all([fetchEmbassyDirectory(), fetchSavedServices(user?.id ?? null)]).then(
-      ([embRes, savedRes]) => {
+    void Promise.all([fetchCountries(), fetchEmbassyDirectory(), fetchSavedServices(user?.id ?? null)]).then(
+      ([countriesRes, embRes, savedRes]) => {
+        setCountries(countriesRes.data);
+        setCountriesSource(countriesRes.source);
         setEmbassies(embRes.data);
         setSavedKeys(new Set(savedRes.data.map((s) => `${s.item_type}:${s.item_id}`)));
       }
@@ -39,14 +44,14 @@ export function ProbashiCountriesPage() {
 
   const filteredCountries = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return TOP_8_COUNTRIES.filter((c) => {
+    return countries.filter((c) => {
       if (regionFilter !== 'all' && c.region.en !== regionFilter) return false;
       if (!q) return true;
       return `${c.name.bn} ${c.name.en} ${c.region.bn} ${c.region.en} ${c.overview.bn} ${c.overview.en}`
         .toLowerCase()
         .includes(q);
     });
-  }, [query, regionFilter]);
+  }, [countries, query, regionFilter]);
 
   const filteredEmbassies = useMemo(() => {
     const allowedCodes = new Set(filteredCountries.map((c) => c.code));
