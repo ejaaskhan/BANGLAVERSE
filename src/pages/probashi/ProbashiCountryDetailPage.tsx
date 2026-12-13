@@ -18,8 +18,8 @@ import {
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { getCountryByCode, SAMPLE_EMBASSIES, TOP_8_COUNTRIES } from '../../data/probashiData';
-import { fetchSavedServices, toggleSavedService } from '../../lib/ecosystemRepo';
-import type { EmbassyItem } from '../../types/ecosystem';
+import { fetchCountries, fetchEmbassyDirectory, fetchSavedServices, toggleSavedService } from '../../lib/ecosystemRepo';
+import type { CountryInfo, EmbassyItem } from '../../types/ecosystem';
 import { ProbashiShell } from '../../components/ProbashiShell';
 import { DetailDrawer } from '../../components/DetailDrawer';
 import { SampleDataNotice } from '../../components/SampleDataNotice';
@@ -43,19 +43,29 @@ export function ProbashiCountryDetailPage() {
   const { user } = useAuth();
   const bn = language === 'bn';
 
-  const country = getCountryByCode(code);
+  const [dbCountry, setDbCountry] = useState<CountryInfo | undefined>(undefined);
+  const [dbMissions, setDbMissions] = useState<EmbassyItem[]>([]);
+  const [dbSource, setDbSource] = useState<'supabase' | 'sample'>('sample');
+  const country = dbCountry ?? getCountryByCode(code);
   const [isSaved, setIsSaved] = useState(false);
   const [checkedDocs, setCheckedDocs] = useState<number[]>([]);
   const [activeEmbassy, setActiveEmbassy] = useState<EmbassyItem | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    void Promise.all([fetchCountries(), fetchEmbassyDirectory()]).then(([countriesRes, embRes]) => {
+      if (cancelled) return;
+      setDbCountry(countriesRes.data.find((c) => c.code === code));
+      setDbMissions(embRes.data.filter((m) => m.countryCode === code));
+      setDbSource(countriesRes.source === 'supabase' && embRes.source === 'supabase' ? 'supabase' : 'sample');
+    });
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (!country) return;
     setCheckedDocs(loadCheckedIndices(country.code));
     void fetchSavedServices(user?.id ?? null).then((res) => {
       setIsSaved(res.data.some((s) => s.item_type === 'country' && s.item_id === country.code));
     });
-  }, [country, user?.id]);
+  }, [code, country?.code, user?.id]);
 
   if (!country) {
     return (
@@ -76,7 +86,7 @@ export function ProbashiCountryDetailPage() {
     );
   }
 
-  const missions = SAMPLE_EMBASSIES.filter((e) => e.countryCode === country.code);
+  const missions = dbMissions.length > 0 ? dbMissions : SAMPLE_EMBASSIES.filter((e) => e.countryCode === country.code);
   const checklistItems = country.documentChecklist ?? [];
 
   const handleToggleChecklist = (idx: number) => {
