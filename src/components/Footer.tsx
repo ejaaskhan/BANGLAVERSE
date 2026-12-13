@@ -171,6 +171,12 @@ export function Footer({ onReplaySplash }: FooterProps) {
           <p>{t.brand.copyright}</p>
           <p className="font-medium text-slate-300">{t.brand.developer}</p>
         </div>
+        <p className="mt-4 text-center text-xs leading-relaxed text-slate-400 sm:text-left">
+          Location data source: Bangladesh Bureau of Statistics (BBS) Census 2022 &amp; DGHS
+          <span className="font-bn block sm:inline">
+            {' '}· অবস্থান তথ্যের উৎস: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) আদমশুমারি ২০২২ ও DGHS
+          </span>
+        </p>
       </div>
     </footer>
   );
