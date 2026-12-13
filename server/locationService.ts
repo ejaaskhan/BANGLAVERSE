@@ -49,6 +49,24 @@ const LEVEL_TO_TABLE: Record<BangladeshLocationLevel, string> = {
   locality: 'localities',
 };
 
+function coerceLocationType(
+  level: BangladeshLocationLevel,
+  requested?: string | null,
+  fallback?: 'rural' | 'urban' | 'both',
+): 'rural' | 'urban' | 'both' {
+  if (level === 'union' || level === 'mouza' || level === 'village') return 'rural';
+  if (level === 'city_corporation' || level === 'municipality' || level === 'mahalla') return 'urban';
+  if (level === 'ward') {
+    if (requested === 'rural' || requested === 'urban') return requested;
+    return fallback === 'urban' ? 'urban' : 'rural';
+  }
+  if (requested === 'rural' || requested === 'urban' || requested === 'both') return requested;
+  if (fallback) return fallback;
+  if (level === 'upazila') return 'rural';
+  if (level === 'thana') return 'urban';
+  return 'both';
+}
+
 const VALID_PARENT_LEVELS: Record<BangladeshLocationLevel, BangladeshLocationLevel[]> = {
   division: [],
   district: ['division'],
@@ -388,7 +406,131 @@ function buildSelectionForRecord(
   return { path_bn, path_en, branch, selection };
 }
 
-export async function refreshSupabaseOverlay(supabaseAdmin?: SupabaseClient | null): Promise<void> { if (!supabaseAdmin) return; if (Date.now() - supabaseOverlayLoadedAt < 300000) return; if (supabaseOverlayInFlight) { if (supabaseOverlayLoadedAt > 0) return; return supabaseOverlayInFlight; } supabaseOverlayInFlight = (async () => { const tables = [['wards', 'ward', 'id,name_bn,name_en,aliases,union_id,municipality_id,city_corporation_id,thana_id,ward_number,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at'], ['mouzas', 'mouza', 'id,name_bn,name_en,aliases,union_id,upazila_id,ward_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at'], ['villages', 'village', 'id,name_bn,name_en,aliases,union_id,upazila_id,ward_id,mouza_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at'], ['mahallas', 'mahalla', 'id,name_bn,name_en,aliases,ward_id,thana_id,city_corporation_id,municipality_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at']] as const; const perTable: { level: string; rows: any[] }[] = []; for (const [table, level, columns] of tables) { const { count } = await supabaseAdmin.from(table).select('id', { count: 'exact', head: true }).eq('is_active', true); const pages = Math.ceil((count ?? 0) / 1000); const rows: any[] = []; for (let i = 0; i < pages; i += 20) { const batch = await Promise.all(Array.from({ length: Math.min(20, pages - i) }, (_, j) => { const from = (i + j) * 1000; return supabaseAdmin.from(table).select(columns).eq('is_active', true).range(from, from + 999); })); for (const { data, error } of batch) { if (!error && data) rows.push(...(data as any[])); } } perTable.push({ level, rows }); } const records: LocationRecord[] = []; for (const { level, rows } of perTable) { for (const row of rows) { const parentId = level === 'ward' ? (row.union_id || row.municipality_id || row.city_corporation_id || row.thana_id || null) : level === 'mahalla' ? (row.ward_id || row.thana_id || row.city_corporation_id || row.municipality_id || null) : (row.mouza_id || row.ward_id || row.union_id || row.upazila_id || null); records.push({ id: row.id, administrative_level: level, name_bn: row.name_bn, name_en: row.name_en, aliases: row.aliases ?? undefined, parent_id: parentId, division_id: row.division_id ?? null, district_id: row.district_id ?? null, upazila_id: row.upazila_id ?? null, city_corporation_id: row.city_corporation_id ?? null, municipality_id: row.municipality_id ?? null, thana_id: row.thana_id ?? null, union_id: row.union_id ?? null, ward_id: row.ward_id ?? null, mouza_id: row.mouza_id ?? null, branch: row.branch ?? undefined, bbs_code: row.bbs_code ?? null, postcode: row.postcode ?? null, ward_number: row.ward_number ?? null, location_type: row.location_type ?? null, is_active: row.is_active !== false, verification_status: row.verification_status ?? null, source_id: null, import_batch_id: row.import_batch_id ?? null, last_verified_at: row.last_verified_at ?? null } as LocationRecord); }  } supabaseOverlayRecords = records; supabaseOverlayLoadedAt = Date.now(); cachedIndex = null; })().catch(() => { supabaseOverlayLoadedAt = Date.now(); }).finally(() => { supabaseOverlayInFlight = null; }); if (supabaseOverlayLoadedAt > 0) return; return supabaseOverlayInFlight; } export async function getLocationStats(
+export async function refreshSupabaseOverlay(
+  supabaseAdmin?: SupabaseClient | null,
+): Promise<void> {
+  if (!supabaseAdmin) return;
+  if (Date.now() - supabaseOverlayLoadedAt < 300000) return;
+  if (supabaseOverlayInFlight) {
+    if (supabaseOverlayLoadedAt > 0) return;
+    return supabaseOverlayInFlight;
+  }
+  supabaseOverlayInFlight = (async () => {
+    const tables: Array<{
+      table: string;
+      level: BangladeshLocationLevel;
+      columns: string;
+    }> = [
+      {
+        table: 'wards',
+        level: 'ward',
+        columns:
+          'id,name_bn,name_en,aliases,union_id,municipality_id,city_corporation_id,thana_id,ward_number,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at',
+      },
+      {
+        table: 'mouzas',
+        level: 'mouza',
+        columns:
+          'id,name_bn,name_en,aliases,union_id,upazila_id,ward_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at',
+      },
+      {
+        table: 'villages',
+        level: 'village',
+        columns:
+          'id,name_bn,name_en,aliases,union_id,upazila_id,ward_id,mouza_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at',
+      },
+      {
+        table: 'mahallas',
+        level: 'mahalla',
+        columns:
+          'id,name_bn,name_en,aliases,ward_id,thana_id,city_corporation_id,municipality_id,bbs_code,location_type,is_active,verification_status,import_batch_id,last_verified_at',
+      },
+    ];
+    const perTable: Array<{ level: BangladeshLocationLevel; rows: any[] }> = [];
+    for (const { table, level, columns } of tables) {
+      const { count, error: countError } = await supabaseAdmin
+        .from(table)
+        .select('id', { count: 'exact', head: true })
+        .eq('is_active', true);
+      if (countError) throw countError;
+      const pages = Math.ceil((count ?? 0) / 1000);
+      const rows: any[] = [];
+      for (let i = 0; i < pages; i += 20) {
+        const batch = await Promise.all(
+          Array.from({ length: Math.min(20, pages - i) }, (_, j) => {
+            const from = (i + j) * 1000;
+            return supabaseAdmin
+              .from(table)
+              .select(columns)
+              .eq('is_active', true)
+              .order('id')
+              .range(from, from + 999);
+          }),
+        );
+        for (const { data, error } of batch) {
+          if (error) throw error;
+          if (data) rows.push(...(data as any[]));
+        }
+      }
+      perTable.push({ level, rows });
+    }
+    const records: LocationRecord[] = [];
+    for (const { level, rows } of perTable) {
+      for (const row of rows) {
+        const parentId =
+          level === 'ward'
+            ? row.union_id || row.municipality_id || row.city_corporation_id || row.thana_id || null
+            : level === 'mahalla'
+              ? row.ward_id || row.thana_id || row.city_corporation_id || row.municipality_id || null
+              : row.mouza_id || row.ward_id || row.union_id || row.upazila_id || null;
+        records.push({
+          id: row.id,
+          administrative_level: level,
+          name_bn: row.name_bn,
+          name_en: row.name_en,
+          aliases: row.aliases ?? undefined,
+          parent_id: parentId,
+          division_id: row.division_id ?? null,
+          district_id: row.district_id ?? null,
+          upazila_id: row.upazila_id ?? null,
+          city_corporation_id: row.city_corporation_id ?? null,
+          municipality_id: row.municipality_id ?? null,
+          thana_id: row.thana_id ?? null,
+          union_id: row.union_id ?? null,
+          ward_id: row.ward_id ?? null,
+          mouza_id: row.mouza_id ?? null,
+          branch: row.branch ?? undefined,
+          bbs_code: row.bbs_code ?? null,
+          postcode: row.postcode ?? null,
+          ward_number: row.ward_number ?? null,
+          location_type: row.location_type ?? null,
+          is_active: row.is_active !== false,
+          verification_status: row.verification_status ?? null,
+          source_id: null,
+          import_batch_id: row.import_batch_id ?? null,
+          last_verified_at: row.last_verified_at ?? null,
+        } as LocationRecord);
+      }
+    }
+    supabaseOverlayRecords = records;
+    supabaseOverlayLoadedAt = Date.now();
+    cachedIndex = null;
+  })()
+    .catch(() => {
+      // Keep the previous overlay data on any count/page error instead of
+      // replacing it with partial results. A failed first load must not
+      // stamp the 5-minute cache, so the next request retries; after a
+      // successful load, stamp it to back off retries.
+      if (supabaseOverlayLoadedAt > 0) supabaseOverlayLoadedAt = Date.now();
+    })
+    .finally(() => {
+      supabaseOverlayInFlight = null;
+    });
+  if (supabaseOverlayLoadedAt > 0) return;
+  return supabaseOverlayInFlight;
+}
+
+export async function getLocationStats(
   supabaseAdmin?: SupabaseClient | null,
 ): Promise<LocationStatsResponse> { await refreshSupabaseOverlay(supabaseAdmin);
   const idx = loadIndex();
@@ -836,13 +978,15 @@ export async function adminCreateLocation(
     return { error: `Duplicate record: "${nameEn}" already exists under this parent.` };
   }
 
-  const defaultLocType: 'rural' | 'urban' | 'both' =
-    payload.location_type ||
-    (level === 'upazila' || level === 'union' || level === 'mouza' || level === 'village'
-      ? 'rural'
-      : level === 'city_corporation' || level === 'municipality' || level === 'thana' || level === 'mahalla'
-      ? 'urban'
-      : parent?.location_type || 'both');
+  const defaultLocType = coerceLocationType(
+    level,
+    payload.location_type,
+    parent?.location_type === 'rural' ||
+      parent?.location_type === 'urban' ||
+      parent?.location_type === 'both'
+      ? parent.location_type
+      : undefined,
+  );
 
   const now = new Date().toISOString();
   const record: LocationRecord = {
@@ -864,21 +1008,21 @@ export async function adminCreateLocation(
     last_verified_at: now,
   };
 
-  // Persist to local server override store
+  // Insert to Supabase first: only report success (and only add the local
+  // override) once the database write has actually succeeded.
+  if (supabaseAdmin) {
+    const { error } = await supabaseAdmin
+      .from(LEVEL_TO_TABLE[level])
+      .insert(buildSupabaseInsertRow(record));
+    if (error) {
+      return { error: 'Failed to create location in database: ' + error.message };
+    }
+  }
+  // Persist to local server override store for immediate API visibility.
   const overrides = readOverrides();
   overrides.added.push(record);
   writeOverrides(overrides);
   loadIndex(true);
-
-  // Also attempt live Supabase insert if Migration 6 tables exist
-  if (supabaseAdmin) {
-    const table = LEVEL_TO_TABLE[level];
-    await supabaseAdmin
-      .from(table)
-      .insert(buildSupabaseInsertRow(record))
-      .then(() => undefined, () => undefined);
-  }
-
   return { record };
 }
 
@@ -889,7 +1033,8 @@ function buildSupabaseInsertRow(rec: LocationRecord): Record<string, unknown> {
     name_en: rec.name_en,
     aliases: rec.aliases,
     bbs_code: rec.bbs_code,
-    location_type: rec.location_type,
+    location_type: coerceLocationType(rec.administrative_level, rec.location_type),
+    import_batch_id: rec.import_batch_id ?? null,
     is_active: rec.is_active,
     verification_status: rec.verification_status,
     last_verified_at: rec.last_verified_at,
@@ -1006,30 +1151,32 @@ export async function adminUpdateLocation(
     }
   }
 
-  const overrides = readOverrides();
-  overrides.updated[id] = { ...(overrides.updated[id] || {}), ...nextPatch };
-  writeOverrides(overrides);
-  const freshIdx = loadIndex(true);
-  const updated = freshIdx.byId.get(id)!;
-
+  const updated: LocationRecord = { ...existing, ...nextPatch };
+  updated.location_type = coerceLocationType(
+    existing.administrative_level,
+    updated.location_type,
+  );
+  // Upsert the full row (including parent FK columns via
+  // buildSupabaseInsertRow) so parent reassignment persists, and only
+  // report success once the database write has actually succeeded.
   if (supabaseAdmin) {
     const table = LEVEL_TO_TABLE[existing.administrative_level];
-    await supabaseAdmin
+    const { error } = await supabaseAdmin
       .from(table)
-      .update({
-        name_bn: updated.name_bn,
-        name_en: updated.name_en,
-        aliases: updated.aliases,
-        bbs_code: updated.bbs_code,
-        is_active: updated.is_active,
-        verification_status: updated.verification_status,
-        last_verified_at: updated.last_verified_at,
-      })
-      .eq('id', id)
-      .then(() => undefined, () => undefined);
+      .upsert(buildSupabaseInsertRow(updated));
+    if (error) {
+      return { error: 'Failed to update location in database: ' + error.message };
+    }
   }
-
-  return { record: updated };
+  const overrides = readOverrides();
+  overrides.updated[id] = {
+    ...(overrides.updated[id] || {}),
+    ...nextPatch,
+    location_type: updated.location_type,
+  };
+  writeOverrides(overrides);
+  const freshIdx = loadIndex(true);
+  return { record: freshIdx.byId.get(id) ?? updated };
 }
 
 export function runIntegrityDiagnostics(): LocationIntegrityReport {
@@ -1252,6 +1399,7 @@ function resolveImportParent(
   idx: LocationMemoryIndex,
   targetLevel: BangladeshLocationLevel,
   row: RawImportRow,
+  parentNameMaps: Map<BangladeshLocationLevel, Map<string, LocationRecord>>,
 ): { parent: LocationRecord | null; errorType?: 'missing_parent' | 'invalid_hierarchy'; reason?: string } {
   const allowedLevels = VALID_PARENT_LEVELS[targetLevel];
   if (allowedLevels.length === 0) {
@@ -1266,12 +1414,7 @@ function resolveImportParent(
   } else if (row.parent_name_en) {
     const q = row.parent_name_en.toLowerCase();
     for (const lvl of allowedLevels) {
-      const found = (idx.byLevel.get(lvl) || []).find(
-        (r) =>
-          r.name_en.toLowerCase() === q ||
-          r.name_bn.toLowerCase() === q ||
-          r.aliases.some((a) => a.toLowerCase() === q),
-      );
+      const found = parentNameMaps.get(lvl)?.get(q);
       if (found) {
         candidate = found;
         break;
@@ -1323,6 +1466,29 @@ export async function validateLocationImport(params: {
 
   const seenInFileKey = new Set<string>();
   const seenInFileBbs = new Set<string>();
+  // Prebuilt lookup structures so per-row validation is O(1) instead of
+  // scanning the full sibling / parent lists for every import row.
+  const existingSiblingKeys = new Set<string>(
+    (idx.byLevel.get(params.targetLevel) || []).map(
+      (r) => `${r.parent_id}|${r.name_en.toLowerCase()}`,
+    ),
+  );
+  const parentNameMaps = new Map<
+    BangladeshLocationLevel,
+    Map<string, LocationRecord>
+  >();
+  for (const lvl of VALID_PARENT_LEVELS[params.targetLevel]) {
+    const byName = new Map<string, LocationRecord>();
+    for (const r of idx.byLevel.get(lvl) || []) {
+      // First record in list order wins for a given name, matching the
+      // previous .find() semantics across name_en, name_bn and aliases.
+      for (const name of [r.name_en, r.name_bn, ...(r.aliases ?? [])]) {
+        const key = name.toLowerCase();
+        if (!byName.has(key)) byName.set(key, r);
+      }
+    }
+    parentNameMaps.set(lvl, byName);
+  }
 
   for (const row of parsedRows) {
     if (!row.name_en || !row.name_bn) {
@@ -1343,7 +1509,12 @@ export async function validateLocationImport(params: {
       continue;
     }
 
-    const parentCheck = resolveImportParent(idx, params.targetLevel, row);
+    const parentCheck = resolveImportParent(
+      idx,
+      params.targetLevel,
+      row,
+      parentNameMaps,
+    );
     if (parentCheck.errorType) {
       if (parentCheck.errorType === 'missing_parent') missingParentRows++;
       else invalidHierarchyRows++;
@@ -1369,8 +1540,8 @@ export async function validateLocationImport(params: {
 
     const existsInDb =
       (bbsUpper && idx.byBbsCode.has(bbsUpper)) ||
-      (idx.byLevel.get(params.targetLevel) || []).some(
-        (r) => r.parent_id === (parentCheck.parent?.id ?? null) && r.name_en.toLowerCase() === row.name_en.toLowerCase(),
+      existingSiblingKeys.has(
+        `${parentCheck.parent?.id ?? null}|${row.name_en.toLowerCase()}`,
       );
 
     if (existsInDb || seenInFileKey.has(dupKey) || (bbsUpper && seenInFileBbs.has(bbsUpper))) {
@@ -1437,7 +1608,11 @@ export async function commitLocationImport(
     actorEmail: string;
   },
   supabaseAdmin?: SupabaseClient | null,
-): Promise<{ log: LocationImportLogRecord; report: LocationImportValidationReport }> {
+): Promise<{
+  log: LocationImportLogRecord;
+  report: LocationImportValidationReport;
+  error?: string;
+}> {
   const { report, validPrepared } = await validateLocationImport(params);
   const idx = loadIndex();
   const batchId = crypto.randomUUID();
@@ -1448,15 +1623,13 @@ export async function commitLocationImport(
   const newRecords: LocationRecord[] = [];
 
   for (const { row, parent } of validPrepared) {
-    const defaultLocType: 'rural' | 'urban' | 'both' =
-      row.location_type === 'rural' || row.location_type === 'urban' || row.location_type === 'both'
-        ? row.location_type
-        : params.targetLevel === 'upazila' ||
-          params.targetLevel === 'union' ||
-          params.targetLevel === 'mouza' ||
-          params.targetLevel === 'village'
-        ? 'rural'
-        : 'urban';
+    const defaultLocType = coerceLocationType(
+      params.targetLevel,
+      row.location_type,
+      parent?.location_type === 'rural' || parent?.location_type === 'urban'
+        ? parent.location_type
+        : undefined,
+    );
 
     const verificationStatus: 'verified' | 'pending_review' | 'unverified' =
       row.verification_status === 'verified' ||
@@ -1485,7 +1658,7 @@ export async function commitLocationImport(
     };
 
     newRecords.push(rec);
-    overrides.added.push(rec);
+    // Added to local overrides only after the database insert succeeds.
   }
 
   const log: LocationImportLogRecord = {
@@ -1496,58 +1669,130 @@ export async function commitLocationImport(
     target_level: params.targetLevel,
     actor_email: params.actorEmail,
     total_rows: report.totalRows,
-    inserted_count: newRecords.length,
+    inserted_count: 0,
     updated_count: 0,
     skipped_duplicates: report.duplicateRows,
-    error_count: report.missingParentRows + report.invalidHierarchyRows + report.invalidFieldRows,
-    status: 'committed',
+    error_count:
+      report.missingParentRows +
+      report.invalidHierarchyRows +
+      report.invalidFieldRows,
+    status: 'failed',
     validation_summary: {
       missingParents: report.missingParentRows,
       invalidHierarchy: report.invalidHierarchyRows,
       duplicates: report.duplicateRows,
-      sampleErrors: report.errors.slice(0, 10).map((e) => ({ row: e.row, reason: e.reason })),
+      sampleErrors: report.errors.slice(0, 20).map((e) => ({
+        row: e.row,
+        reason: e.reason,
+      })),
     },
     rolled_back_at: null,
     created_at: now,
   };
 
+  let insertedCount = 0;
+  let commitError: string | undefined;
+  if (supabaseAdmin) {
+    // The import log row must exist first: imported rows reference it via
+    // import_batch_id. It starts as 'failed' with inserted_count 0 and is
+    // updated to the truthful final status/count once batches finish.
+    const { error: logError } = await supabaseAdmin
+      .from('location_import_logs')
+      .insert({
+        id: batchId,
+        batch_code: batchCode,
+        file_name: params.fileName,
+        file_format: params.fileFormat,
+        target_level: params.targetLevel,
+        actor_email: params.actorEmail,
+        total_rows: report.totalRows,
+        inserted_count: 0,
+        skipped_duplicates: report.duplicateRows,
+        error_count: log.error_count,
+        status: 'failed',
+        validation_summary: log.validation_summary,
+      });
+    if (logError) {
+      commitError =
+        'Failed to create import log in database: ' + logError.message;
+    } else {
+      const table = LEVEL_TO_TABLE[params.targetLevel];
+      for (let i = 0; i < newRecords.length; i += 200) {
+        const batch = newRecords
+          .slice(i, i + 200)
+          .map((rec) => buildSupabaseInsertRow(rec));
+        const { error } = await supabaseAdmin.from(table).insert(batch);
+        if (error) {
+          commitError =
+            'Failed to insert import batch into database: ' + error.message;
+          break;
+        }
+        insertedCount += batch.length;
+      }
+      const { error: logUpdateError } = await supabaseAdmin
+        .from('location_import_logs')
+        .update({
+          status: commitError ? 'failed' : 'committed',
+          inserted_count: insertedCount,
+          error_count: log.error_count,
+        })
+        .eq('id', batchId);
+      if (logUpdateError && !commitError) {
+        commitError =
+          'Failed to update import log in database: ' +
+          logUpdateError.message;
+      }
+    }
+  } else {
+    insertedCount = newRecords.length;
+  }
+
+  log.inserted_count = insertedCount;
+  log.status = commitError ? 'failed' : 'committed';
+  overrides.added.push(...newRecords.slice(0, insertedCount));
   overrides.importLogs.unshift(log);
   writeOverrides(overrides);
   loadIndex(true);
 
-  if (supabaseAdmin && newRecords.length > 0) {
-    const table = LEVEL_TO_TABLE[params.targetLevel];
-    await supabaseAdmin
-      .from('location_import_logs')
-      .insert({
-        id: log.id,
-        batch_code: log.batch_code,
-        actor_email: log.actor_email,
-        file_name: log.file_name,
-        file_format: log.file_format,
-        target_level: log.target_level,
-        total_rows: log.total_rows,
-        inserted_count: log.inserted_count,
-        skipped_duplicates: log.skipped_duplicates,
-        error_count: log.error_count,
-        status: log.status,
-        validation_summary: log.validation_summary,
-      })
-      .then(() => undefined, () => undefined);
+  return commitError ? { log, report, error: commitError } : { log, report };
+}
 
-    for (let i = 0; i < newRecords.length; i += 200) {
-      const batch = newRecords.slice(i, i + 200).map((r) => ({
-        ...buildSupabaseInsertRow(r),
-        import_batch_id: batchId,
-      }));
-      await supabaseAdmin
-        .from(table)
-        .insert(batch)
-        .then(() => undefined, () => undefined);
-    }
-  }
-
-  return { log, report };
+function mapLocationImportLogRow(row: any): LocationImportLogRecord {
+  const summary = row.validation_summary ?? {};
+  return {
+    id: row.id,
+    batch_code: row.batch_code ?? row.id,
+    file_name: row.file_name ?? '',
+    file_format: row.file_format ?? 'csv',
+    target_level: row.target_level,
+    actor_email: row.actor_email ?? '',
+    total_rows: row.total_rows ?? 0,
+    inserted_count: row.inserted_count ?? 0,
+    updated_count: row.updated_count ?? 0,
+    skipped_duplicates: row.skipped_duplicates ?? 0,
+    error_count: row.error_count ?? 0,
+    status: row.status,
+    validation_summary: {
+      missingParents:
+        summary.missingParents ?? summary.missingParentRows ?? 0,
+      invalidHierarchy:
+        summary.invalidHierarchy ?? summary.invalidHierarchyRows ?? 0,
+      duplicates:
+        summary.duplicates ??
+        summary.duplicateRows ??
+        row.skipped_duplicates ??
+        0,
+      sampleErrors: Array.isArray(summary.sampleErrors)
+        ? summary.sampleErrors
+        : Array.isArray(summary.errors)
+          ? summary.errors
+              .slice(0, 20)
+              .map((e: any) => ({ row: e.row, reason: e.reason }))
+          : [],
+    },
+    rolled_back_at: row.rolled_back_at ?? null,
+    created_at: row.created_at,
+  };
 }
 
 export async function rollbackLocationImportBatch(
@@ -1555,34 +1800,86 @@ export async function rollbackLocationImportBatch(
   supabaseAdmin?: SupabaseClient | null,
 ): Promise<{ ok: boolean; removedCount: number; error?: string }> {
   const overrides = readOverrides();
-  const log = overrides.importLogs.find((l) => l.id === batchId);
+  const fileLog = overrides.importLogs.find((l) => l.id === batchId);
+  let supabaseLog: LocationImportLogRecord | null = null;
+  if (!fileLog && supabaseAdmin) {
+    // In production the batch may only exist in Supabase (the local file
+    // store is ephemeral), so look it up there before giving up.
+    const { data, error } = await supabaseAdmin
+      .from('location_import_logs')
+      .select('*')
+      .eq('id', batchId)
+      .maybeSingle();
+    if (error) {
+      return {
+        ok: false,
+        removedCount: 0,
+        error: 'Failed to look up import batch in database: ' + error.message,
+      };
+    }
+    if (data) supabaseLog = mapLocationImportLogRow(data);
+  }
+  const log = fileLog ?? supabaseLog;
   if (!log) return { ok: false, removedCount: 0, error: 'Import batch not found.' };
   if (log.status === 'rolled_back') {
-    return { ok: false, removedCount: 0, error: 'This import batch has already been rolled back.' };
+    return {
+      ok: false,
+      removedCount: 0,
+      error: 'This import batch has already been rolled back.',
+    };
+  }
+
+  let removedCount = 0;
+  if (supabaseAdmin) {
+    const table = LEVEL_TO_TABLE[log.target_level];
+    const { data: deleted, error: deleteError } = await supabaseAdmin
+      .from(table)
+      .delete()
+      .eq('import_batch_id', batchId)
+      .select('id');
+    if (deleteError) {
+      return {
+        ok: false,
+        removedCount: 0,
+        error:
+          'Failed to delete imported rows from database: ' +
+          deleteError.message,
+      };
+    }
+    removedCount = deleted?.length ?? 0;
+    const rolledBackAt = new Date().toISOString();
+    const { error: logError } = await supabaseAdmin
+      .from('location_import_logs')
+      .update({ status: 'rolled_back', rolled_back_at: rolledBackAt })
+      .eq('id', batchId);
+    if (logError) {
+      return {
+        ok: false,
+        removedCount,
+        error:
+          'Imported rows were deleted but failed to update import log in database: ' +
+          logError.message,
+      };
+    }
+    log.rolled_back_at = rolledBackAt;
   }
 
   const before = overrides.added.length;
   overrides.added = overrides.added.filter((r) => r.import_batch_id !== batchId);
-  const removedCount = before - overrides.added.length;
-
+  const localRemovedCount = before - overrides.added.length;
+  removedCount = Math.max(removedCount, localRemovedCount);
   log.status = 'rolled_back';
-  log.rolled_back_at = new Date().toISOString();
+  if (!log.rolled_back_at) log.rolled_back_at = new Date().toISOString();
+  if (!fileLog) overrides.importLogs.unshift(log);
   writeOverrides(overrides);
   loadIndex(true);
 
   if (supabaseAdmin) {
-    const table = LEVEL_TO_TABLE[log.target_level];
-    await supabaseAdmin
-      .from(table)
-      .delete()
-      .eq('import_batch_id', batchId)
-      .then(() => undefined, () => undefined);
-
-    await supabaseAdmin
-      .from('location_import_logs')
-      .update({ status: 'rolled_back', rolled_back_at: log.rolled_back_at })
-      .eq('id', batchId)
-      .then(() => undefined, () => undefined);
+    // Invalidate and reload the overlay so rolled-back rows disappear
+    // from the API immediately instead of lingering in the 5-minute cache.
+    supabaseOverlayLoadedAt = 0;
+    await refreshSupabaseOverlay(supabaseAdmin);
+    loadIndex(true);
   }
 
   return { ok: true, removedCount };
@@ -1590,6 +1887,30 @@ export async function rollbackLocationImportBatch(
 
 export function getImportLogs(): LocationImportLogRecord[] {
   return loadIndex().importLogs;
+}
+
+export async function listLocationImportLogs(
+  supabaseAdmin?: SupabaseClient | null,
+): Promise<LocationImportLogRecord[]> {
+  const fileLogs = getImportLogs();
+  if (!supabaseAdmin) return fileLogs;
+  const { data, error } = await supabaseAdmin
+    .from('location_import_logs')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(200);
+  if (error || !data) return fileLogs;
+  const merged = new Map<string, LocationImportLogRecord>();
+  for (const row of data) {
+    const log = mapLocationImportLogRow(row);
+    merged.set(log.id, log);
+  }
+  for (const log of fileLogs) {
+    if (!merged.has(log.id)) merged.set(log.id, log);
+  }
+  return [...merged.values()].sort((a, b) =>
+    (b.created_at || '').localeCompare(a.created_at || ''),
+  );
 }
 
 export function buildImportTemplateCsv(level: BangladeshLocationLevel): string {
