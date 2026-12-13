@@ -105,7 +105,7 @@ export function ProbashiCountriesPage() {
       <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-10 sm:px-6 lg:py-14">
         <div>
           <p className="text-xs font-semibold text-[#006A4E]">
-            {bn ? `সব দেশ (${countries.length.toLocaleString('bn-BD')}টি)` : `All Countries (${countries.length})`}ব্য ও মিশন ডিরেক্টরি' : 'Top 8 Hubs & Mission Directory'}
+            {bn ? `সব দেশ (${countries.length.toLocaleString('bn-BD')}টি) ও মিশন ডিরেক্টরি` : `All Countries (${countries.length}) & Mission Directory`}
           </p>
           <h1 className="font-display mt-1 text-3xl font-bold tracking-tight text-slate-900">
             {bn ? 'দেশভিত্তিক তথ্য ও দূতাবাস ডিরেক্টরি' : 'Country Directory & Embassy Information'}
