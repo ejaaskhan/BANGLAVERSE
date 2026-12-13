@@ -91,6 +91,7 @@ export async function fetchFacilitiesDirectory(): Promise<{
       }
     }
 
+    for (const f of combined) { const r = f as unknown as Record<string, unknown>; if (!Array.isArray(r.services_bn)) r.services_bn = r.services_bn ? [r.services_bn] : []; if (!Array.isArray(r.services_en)) r.services_en = r.services_en ? [r.services_en] : []; if (!r.division) r.division = r.district ?? ''; }
     if (combined.length > 0) {
       return { facilities: combined, source: 'supabase' };
     }
