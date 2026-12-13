@@ -915,6 +915,7 @@ export const app = express(); async function startServer() {
       });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unexpected AI service error';
+      console.error('AI assist error:', message);
       const isAuthErr = /API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(message);
       const isQuotaErr = /RESOURCE_EXHAUSTED|429/i.test(message);
 
@@ -925,6 +926,7 @@ export const app = express(); async function startServer() {
           : isQuotaErr
           ? 'AI tutor rate limit reached. Please wait a moment and try again.'
           : 'AI tutor request could not be completed. Please try again shortly.',
+        detail: message,
       });
     }
   });
