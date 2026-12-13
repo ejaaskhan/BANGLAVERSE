@@ -6,11 +6,12 @@ import {
   SAMPLE_LOCAL_SERVICES,
 } from '../data/gramverseData';
 import { SAMPLE_EMBASSIES, SAMPLE_PROBASHI_COMMUNITY, TOP_8_COUNTRIES } from '../data/probashiData';
-import type { CountryInfo } from '../data/probashiData';
+
 import { SAMPLE_AGRICULTURE_RESOURCES } from '../data/gramverseData';
 import type {
   AgricultureResourceItem,
   AnnouncementItem,
+  CountryInfo,
   CommunityEventItem,
   CommunityPostItem,
   CommunityPostType,
