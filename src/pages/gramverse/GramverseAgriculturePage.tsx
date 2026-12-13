@@ -10,6 +10,7 @@ import type { AgricultureResourceItem, AgricultureResourceType } from '../../typ
 import { GramverseShell } from '../../components/GramverseShell';
 import { DetailDrawer } from '../../components/DetailDrawer';
 import { SampleDataNotice } from '../../components/SampleDataNotice';
+import { fetchAgricultureResources } from '../../lib/ecosystemRepo';
 
 type AgriTab = 'all' | AgricultureResourceType | 'services';
 
