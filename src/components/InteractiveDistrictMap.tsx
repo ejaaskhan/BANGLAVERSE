@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useLanguage } from '../app/language/LanguageContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // District boundaries (64 districts, MultiPolygon) are fetched at runtime from
 // the public bayeziddev/Bangladesh-geocode repository:
