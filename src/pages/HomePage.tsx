@@ -13,7 +13,7 @@ import {
 import { useLanguage } from '../contexts/LanguageContext';
 import { DEMO_STATISTICS, FAQ_ITEMS, LATEST_UPDATES, MODULES } from '../data/modules';
 import type { ModuleSlug } from '../types/database';
-import { DigitalGlobe } from '../components/DigitalGlobe'; import { supabase } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { fetchAnnouncements } from '../lib/ecosystemRepo'; import { InteractiveDistrictMap } from '../components/InteractiveDistrictMap';
 
 const MODULE_ICONS: Record<ModuleSlug, React.ComponentType<{ className?: string }>> = {
@@ -349,11 +349,11 @@ export function HomePage() {
 
             {/* Hero Right: Bangladesh-Inspired Digital Globe Visual */}
             <div className="flex flex-col items-center justify-center lg:col-span-5">
-              <DigitalGlobe />
+              <InteractiveDistrictMap>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
                 <span>{t.hero.globeCaption}</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono-num text-[#67E8F9]">{t.hero.globeCoords}</span>
+                <span className="font-mono-num text-[#67E8F9]">{t.hero.globeCoords}</span></div></InteractiveDistrictMap><div>
               </div>
             </div>
           </div>
@@ -363,7 +363,7 @@ export function HomePage() {
       {/* =====================================================================
           FOUR MAIN SERVICE MODULES — Crisp Light Editorial Grid
          ===================================================================== */}
-      <InteractiveDistrictMap /> <section id="services" className="scroll-mt-20 bg-white py-20 lg:py-24">
+      <section id="services" className="scroll-mt-20 bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#006A4E]">{t.services.sectionEyebrow}</p>
