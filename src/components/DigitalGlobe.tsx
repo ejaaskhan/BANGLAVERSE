@@ -99,19 +99,9 @@ export function DigitalGlobe({ compact = false, className = '' }: DigitalGlobePr
 
         {/* Stylized Continents & Bangladesh Central Node */}
         <g clipPath="url(#bvGlobeClip)">
-          {/* Subtle South/Southeast Asia digital landmass contours */}
-          <path
-            d="M126 146C150 130 186 122 224 128C262 134 294 156 308 186C316 204 306 232 288 242C268 254 252 232 238 246C226 258 216 286 196 290C178 294 166 260 150 246C134 232 108 212 110 184C112 166 116 152 126 146Z"
-            fill="#006A4E"
-            fillOpacity="0.42"
-            stroke="#10B981"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
-
           {/* Highlighted Bangladesh Silhouette Emblem in Center */}
           <path
-            d="M204 176L215 178L222 186L229 188L232 197L227 206L231 217L225 227L227 241L221 244L216 230L208 232L202 225L196 226L193 215L197 204L194 195L200 186L204 176Z"
+            d="M140 103 L148 113 L160 117 L172 124 L184 127 L192 125 L199 134 L201 149 L210 153 L224 156 L235 157 L250 160 L264 161 L278 164 L283 178 L282 194 L279 207 L268 217 L253 224 L247 233 L255 240 L264 249 L268 260 L271 275 L279 289 L281 307 L279 315 L270 299 L265 284 L258 269 L246 256 L234 250 L225 263 L213 270 L197 271 L183 267 L169 272 L160 260 L159 244 L154 228 L149 212 L142 199 L132 185 L134 169 L138 156 L130 142 L131 127 L136 115 Z"
             fill="#10B981"
             stroke="#FFFFFF"
             strokeWidth="1.75"
@@ -120,28 +110,28 @@ export function DigitalGlobe({ compact = false, className = '' }: DigitalGlobePr
 
           {/* Connecting Global Arcs from Dhaka to Diaspora Hubs */}
           <path
-            d="M214 205Q152 152 104 174"
+            d="M212 204Q152 152 104 174"
             stroke="#06B6D4"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             strokeOpacity="0.85"
           />
           <path
-            d="M214 205Q272 158 318 182"
+            d="M212 204Q272 158 318 182"
             stroke="#10B981"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             strokeOpacity="0.85"
           />
           <path
-            d="M214 205Q256 266 300 282"
+            d="M212 204Q256 266 300 282"
             stroke="#F42A41"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             strokeOpacity="0.8"
           />
           <path
-            d="M214 205Q166 262 128 278"
+            d="M212 204Q166 262 128 278"
             stroke="#06B6D4"
             strokeWidth="1.25"
             strokeDasharray="3 4"
@@ -149,8 +139,8 @@ export function DigitalGlobe({ compact = false, className = '' }: DigitalGlobePr
           />
 
           {/* Dhaka Origin Anchor */}
-          <circle cx="214" cy="205" r="11" fill="#F42A41" fillOpacity="0.28" />
-          <circle cx="214" cy="205" r="5" fill="#F42A41" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="212" cy="204" r="11" fill="#F42A41" fillOpacity="0.28" />
+          <circle cx="212" cy="204" r="5" fill="#F42A41" stroke="#FFFFFF" strokeWidth="1.5" />
 
           {/* Regional & Global Nodes */}
           <circle cx="104" cy="174" r="3.5" fill="#06B6D4" />
