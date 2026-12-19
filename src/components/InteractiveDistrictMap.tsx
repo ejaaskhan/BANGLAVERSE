@@ -239,7 +239,7 @@ export function InteractiveDistrictMap() {
   const divisionBn = DIVISION_BN[division] ?? '';
 
   return (
-    <section className="relative py-14 sm:py-20" aria-label="Interactive Bangladesh Map">
+    <section className="relative bg-[#061428] py-14 sm:py-20" aria-label="Interactive Bangladesh Map">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center sm:mb-10">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-emerald-300">
