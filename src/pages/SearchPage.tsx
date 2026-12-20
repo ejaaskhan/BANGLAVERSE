@@ -10,7 +10,7 @@ import {
 import type { ModuleSlug } from '../types/database';
 
 const MODULE_FILTERS: Array<{ key: 'all' | ModuleSlug; bn: string; en: string }> = [
-  { key: 'all', bn: 'সকল মডিউল', en: 'All Modules' },
+  { key: 'all', bn: 'সব সেবা', en: 'All Modules' },
   { key: 'gramverse', bn: 'গ্রামভার্স', en: 'GRAMVERSE' },
   { key: 'probashi-connect', bn: 'প্রবাসী কানেক্ট', en: 'Probashi Connect' },
   { key: 'porashona-360', bn: 'পড়াশোনা ৩৬০', en: 'PORASHONA 360' },
@@ -18,14 +18,14 @@ const MODULE_FILTERS: Array<{ key: 'all' | ModuleSlug; bn: string; en: string }>
 ];
 
 const CATEGORY_FILTERS: Array<{ key: 'all' | UnifiedSearchCategory; bn: string; en: string }> = [
-  { key: 'all', bn: 'সকল বিভাগ', en: 'All Categories' },
-  { key: 'local_service', bn: 'স্থানীয় সেবা ও কৃষি', en: 'Local Services & Agri' },
+  { key: 'all', bn: 'সব ধরন', en: 'All Categories' },
+  { key: 'local_service', bn: 'এলাকার সেবা ও কৃষি', en: 'Local Services & Agri' },
   { key: 'community', bn: 'কমিউনিটি পোস্ট ও ইভেন্ট', en: 'Community & Events' },
   { key: 'expatriate', bn: 'প্রবাসী ও দূতাবাস', en: 'Expatriate & Embassies' },
-  { key: 'learning', bn: 'শিক্ষা ও অধ্যায়', en: 'Learning Materials' },
-  { key: 'doctor', bn: 'চিকিৎসক', en: 'Doctors' },
+  { key: 'learning', bn: 'পড়াশোনা ও পাঠ', en: 'Learning Materials' },
+  { key: 'doctor', bn: 'ডাক্তার', en: 'Doctors' },
   { key: 'hospital_facility', bn: 'হাসপাতাল ও ক্লিনিক', en: 'Hospitals & Clinics' },
-  { key: 'health_info', bn: 'স্বাস্থ্য শিক্ষা', en: 'Health Info' },
+  { key: 'health_info', bn: 'স্বাস্থ্যের কথা', en: 'Health Info' },
 ];
 
 export function SearchPage() {
@@ -108,16 +108,16 @@ export function SearchPage() {
       <section className="bg-[#061428] py-12 text-white">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#06B6D4]">
-            {isBn ? 'BANGLAVERSE সমন্বিত অনুসন্ধান' : 'BANGLAVERSE UNIFIED SEARCH'}
+            {isBn ? 'BANGLAVERSE সব সেবায় খোঁজ' : 'BANGLAVERSE UNIFIED SEARCH'}
           </p>
           <h1 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
             {isBn
-              ? 'একই জায়গা থেকে চারটি জাতীয় সেবা অনুসন্ধান করুন'
+              ? 'একই জায়গা থেকে চারটি জাতীয় সেবা খুঁজুন'
               : 'Search Across All Four National Digital Services'}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-300">
             {isBn
-              ? 'স্থানীয় সেবা, কমিউনিটি পোস্ট, প্রবাসী নির্দেশিকা, শিক্ষা উপকরণ, চিকিৎসক, হাসপাতাল ও স্বাস্থ্য তথ্য একসাথে খুঁজুন।'
+              ? 'এলাকার সেবা, কমিউনিটি পোস্ট, প্রবাসী নির্দেশিকা, শিক্ষা উপকরণ, ডাক্তার, হাসপাতাল ও স্বাস্থ্য তথ্য একসাথে খুঁজুন।'
               : 'Discover local services, community updates, expatriate resources, school lessons, doctors, hospitals, and verified health guidance in one place.'}
           </p>
 
@@ -166,7 +166,7 @@ export function SearchPage() {
 
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <span className="text-slate-400">
-              {isBn ? 'জনপ্রিয় অনুসন্ধান:' : 'Quick searches:'}
+              {isBn ? 'জনপ্রিয় খোঁজ:' : 'Quick searches:'}
             </span>
             {suggestedQueries.map((term) => (
               <button
@@ -233,7 +233,7 @@ export function SearchPage() {
         {loading ? (
           <div className="mt-6 rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
             {isBn
-              ? 'চারটি মডিউলের তথ্য অনুসন্ধান করা হচ্ছে...'
+              ? 'চারটি মডিউলের তথ্য খোঁজা হচ্ছে...'
               : 'Searching across all four BANGLAVERSE modules...'}
           </div>
         ) : results.length === 0 ? (
