@@ -59,7 +59,7 @@ export const MODULES: ModuleDefinition[] = [
     roadmap: [
       {
         phase: { bn: 'ধাপ ১ (চলমান)', en: 'Phase 1 (Current)' },
-        title: { bn: 'ফাউন্ডেশন ও প্রোফাইল সংযোগ', en: 'Foundation & Unified Identity' },
+        title: { bn: 'মূল ব্যবস্থা আর প্রোফাইল', en: 'Foundation & Unified Identity' },
         summary: {
           bn: 'BANGLAVERSE একক অ্যাকাউন্ট ও জেলা অনুযায়ী প্রোফাইল ব্যবস্থা সম্পন্ন।',
           en: 'Shared BANGLAVERSE authentication and district-aware profile schema ready.',
@@ -439,14 +439,14 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'What is BANGLAVERSE and what does it aim to solve?',
     },
     answer: {
-      bn: 'BANGLAVERSE হলো একটি বাংলা-ইংরেজি দুই ভাষার সব সেবা এক জায়গায়, যা একটি একক নিরাপদ প্ল্যাটফর্মে GRAMVERSE (গ্রামের বাণিজ্য), Probashi Connect (প্রবাসী সেবা), Porashona 360 (স্মার্ট শিক্ষা) এবং Digital Doctor Khana (টেলিমেডিসিন)-কে যুক্ত করে।',
+      bn: 'BANGLAVERSE হলো একটি বাংলা-ইংরেজি দুই ভাষার সব সেবা এক জায়গায়, যা একটাই নিরাপদ প্ল্যাটফর্মে GRAMVERSE (গ্রামের বাণিজ্য), Probashi Connect (প্রবাসী সেবা), Porashona 360 (স্মার্ট শিক্ষা) এবং Digital Doctor Khana (টেলিমেডিসিন)-কে যুক্ত করে।',
       en: 'BANGLAVERSE is a unified bilingual digital ecosystem bringing GRAMVERSE (rural commerce), Probashi Connect (diaspora services), Porashona 360 (smart education), and Digital Doctor Khana (telemedicine) together under one secure account.',
     },
   },
   {
     id: 'faq-account-supabase',
     question: {
-      bn: 'অ্যাকাউন্ট অ্যাকাউন্ট খোলা ও লগইন কীভাবে কাজ করে?',
+      bn: 'অ্যাকাউন্ট খোলা ও লগইন কীভাবে কাজ করে?',
       en: 'How do account registration, login, and the dashboard work?',
     },
     answer: {
@@ -457,7 +457,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-bilingual',
     question: {
-      bn: 'আমি কি যেকোনো সময় বাংলা ও ইংরেজি ভাষা পরিবর্তন করতে পারব?',
+      bn: 'আমি কি যেকোনো সময় বাংলা ও ইংরেজি ভাষা বদলাতে পারব?',
       en: 'Can I switch between Bengali and English at any time?',
     },
     answer: {
