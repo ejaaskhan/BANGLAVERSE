@@ -251,7 +251,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       globeCoords: '23.8103° N · 90.4125° E',
     },
     services: {
-      sectionEyebrow: 'চারটি মূল স্তম্ভ',
+      sectionEyebrow: 'চারটি মূল সেবা',
       sectionTitle: 'একটি অ্যাকাউন্টে চারটি জাতীয় ডিজিটাল সেবা',
       sectionSubtitle:
         'প্রতিটি সেবা আলাদা, কিন্তু সব একসাথেই আছে — ধাপে ধাপে নতুন সেবা যোগ করা যাবে।',
@@ -264,7 +264,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       leadParagraph:
         'BANGLAVERSE শুধু একটি ওয়েবসাইট নয়—এটি বাংলাদেশের মানুষের প্রতিদিনের দরকারকে এক ছাদের নিচে আনার জন্য পরিকল্পিত একটি অনেক দিনের ডিজিটাল সব সেবা।',
       bodyParagraph:
-        'গ্রাম থেকে শহর এবং প্রবাসের যেকোনো প্রান্ত থেকে যেন বাংলা ও ইংরেজি উভয় ভাষায় ভরসা করা যায় এমন ডিজিটাল সেবা পাওয়া যায়, সেই লক্ষ্য নিয়েই আমাদের ফাউন্ডেশন আর্কিটেকচার তৈরি করা হয়েছে।',
+        'গ্রাম থেকে শহর এবং প্রবাসের যেকোনো প্রান্ত থেকে যেন বাংলা ও ইংরেজি উভয় ভাষায় ভরসা করা যায় এমন ডিজিটাল সেবা পাওয়া যায়, সেই লক্ষ্য নিয়েই আমাদের ফাউন্ডেশন ব্যবস্থা তৈরি করা হয়েছে।',
       pillarsHeading: 'আমাদের মূল কথা',
       pillars: [
         {
@@ -292,12 +292,12 @@ export const translations: Record<Language, TranslationDictionary> = {
       sharedLayers: [
         {
           index: '০১',
-          title: 'একটাই নাগরিক প্রোফাইল',
+          title: 'একটাই নিজের প্রোফাইল',
           detail: 'একবার অ্যাকাউন্ট খুললেই চারটি সেবার নিজের তথ্য, জেলা ও ভাষার পছন্দ সেভ।',
         },
         {
           index: '০২',
-          title: 'রোল ও নিরাপত্তা নীতি',
+          title: 'অনুমতি ও নিরাপত্তা',
           detail: 'PostgreSQL Row Level Security (RLS) ভিত্তিক সুরক্ষা, যাতে প্রতিটি ব্যবহারকারীর তথ্য শুধু তাঁর হাতেই থাকে।',
         },
         {
@@ -316,17 +316,17 @@ export const translations: Record<Language, TranslationDictionary> = {
         {
           index: '01.',
           title: 'পুরো বাংলা-ইংরেজি দুই ভাষার অভিজ্ঞতা',
-          detail: 'বাংলা ও ইংরেজি—উভয় ভাষার জন্য আলাদা টাইপোগ্রাফি, কেন্দ্রীভূত অভিধান এবং সাথে সাথে ভাষা পরিবর্তনের সুবিধা।',
+          detail: 'বাংলা ও ইংরেজি—উভয় ভাষার জন্য আলাদা টাইপোগ্রাফি, এক জায়গায় সব লেখা এবং সাথে সাথে ভাষা বদলের সুবিধা।',
         },
         {
           index: '02.',
-          title: 'নিরাপত্তা-প্রথম ডেটা আর্কিটেকচার',
+          title: 'নিরাপত্তা-প্রথম ডেটা ব্যবস্থা',
           detail: 'কোনো গোপন চাবি ফ্রন্টএন্ডে থাকে না; Supabase Auth ও কড়া RLS নীতির মাধ্যমে প্রতিটি টেবিল নিরাপদ।',
         },
         {
           index: '03.',
           title: 'ধীর ইন্টারনেটেও দ্রুত লোডিং',
-          detail: 'মোবাইল-প্রথম রেসপনসিভ লেআউট এবং রিডিউসড-মোশন অ্যাক্সেসিবিলিটি সমর্থন, যা ধীর নেটেও ভালো চলে।',
+          detail: 'মোবাইল-প্রথম রেসপনসিভ লেআউট এবং রিডিউসড-মোশন অ্যাক্সেসিবিলিটি সাপোর্ট, যা ধীর নেটেও ভালো চলে।',
         },
         {
           index: '04.',
@@ -408,7 +408,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       earlyAccessDesc: 'এই সেবাটি পুরোভাবে চালু হলে জানতে আপনার ইমেইল দিন।',
       earlyAccessPlaceholder: 'আপনার ইমেইল ঠিকানা',
       earlyAccessSubmit: 'খবর পেতে চাই',
-      earlyAccessSuccess: 'আপনার আগ্রহ এলাকার প্রিভিউ তালিকায় সেভ করা হয়েছে।',
+      earlyAccessSuccess: 'আপনার আগ্রহ এই ব্রাউজারের প্রিভিউ তালিকায় সেভ করা হয়েছে।',
       earlyAccessDemoNote: 'নমুনা ইন্টারেক্টিভ ফর্ম — Supabase টেবিল যুক্ত হলে স্বয়ংক্রিয়ভাবে সিঙ্ক হবে।',
       otherModulesTitle: 'অন্য BANGLAVERSE সেবা',
       openModule: 'বিস্তারিত দেখুন',
@@ -425,7 +425,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       loginTitle: 'BANGLAVERSE-এ লগইন করুন',
       loginSubtitle: 'একটি অ্যাকাউন্ট দিয়ে আপনার ড্যাশবোর্ড এবং সব সেবা পরিচালনা করুন।',
       registerTitle: 'নতুন BANGLAVERSE অ্যাকাউন্ট তৈরি করুন',
-      registerSubtitle: 'কয়েক সেকেন্ডেই আপনার নাগরিক প্রোফাইল শুরু করুন।',
+      registerSubtitle: 'কয়েক সেকেন্ডেই আপনার নিজের প্রোফাইল শুরু করুন।',
       forgotTitle: 'পাসওয়ার্ড ভুলে গেলে',
       forgotSubtitle: 'আপনার অ্যাকাউন্ট খোলা ইমেইল লিখুন; পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।',
       fullNameLabel: 'পুরো নাম',
@@ -463,11 +463,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       navNotifications: 'নোটিফিকেশন',
       signOut: 'লগআউট',
       welcomePrefix: 'স্বাগতম,',
-      roleLabel: 'অ্যাকাউন্টের ধরনকা',
+      roleLabel: 'অ্যাকাউন্টের ধরন',
       languageLabel: 'বেছে নেওয়া ভাষা',
       accountStatusLabel: 'লগইন অবস্থা',
       connectedStatus: 'চালু Supabase সেশন',
-      quickModulesTitle: 'আপনার সব সেবাগুলো',
+      quickModulesTitle: 'আপনার সেবাগুলো',
       profileTitle: 'প্রোফাইল তথ্য',
       profileSubtitle: 'আপনার নিজের তথ্য আপডেট করুন যা চারটি সেবায়ই ব্যবহৃত হবে।',
       fullNameLabel: 'পুরো নাম',
