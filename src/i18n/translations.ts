@@ -238,7 +238,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       kicker: 'বাংলাদেশের সব সেবা এক জায়গায়',
       headline: 'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব।',
       subheadline:
-        'গ্রামের অর্থনীতি, প্রবাসী সংযোগ, আধুনিক শিক্ষা এবং ডিজিটাল স্বাস্থ্যসেবাকে একটি নিরাপদ, বাংলা-ইংরেজি দুই ভাষার প্ল্যাটফর্মে যুক্ত করার সামনের দিনেরমুখী উদ্যোগ।',
+        'গ্রামের অর্থনীতি, প্রবাসী সংযোগ, পড়াশোনা এবং ডিজিটাল স্বাস্থ্যসেবাকে একটি নিরাপদ, বাংলা-ইংরেজি দুই ভাষার প্ল্যাটফর্মে যুক্ত করার সামনের দিনেরমুখী উদ্যোগ।',
       searchPlaceholder: 'সেবা, সেবা বা প্রশ্ন খুঁজুন (যেমন: GRAMVERSE, শিক্ষা, চিকিৎসা)...',
       searchButton: 'খোঁজ',
       searchNoResults: 'আপনার খোঁজের সাথে মিলে এমন কোনো তথ্য পাওয়া যায়নি।',
@@ -293,7 +293,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         {
           index: '০১',
           title: 'একটাই নাগরিক প্রোফাইল',
-          detail: 'একবার অ্যাকাউন্ট খুললেই চারটি সেবাের নিজের তথ্য, জেলা ও ভাষার পছন্দ সেভ।',
+          detail: 'একবার অ্যাকাউন্ট খুললেই চারটি সেবার নিজের তথ্য, জেলা ও ভাষার পছন্দ সেভ।',
         },
         {
           index: '০২',
@@ -330,8 +330,8 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           index: '04.',
-          title: 'সামনের দিনের সেবাের জন্য প্রস্তুত',
-          detail: 'সেবাার রেজিস্ট্রি ও ক্লিন রাউটিং কাঠামো থাকায় পরের প্রতিটি সেবা সরাসরি বর্তমান অ্যাপে যুক্ত করা যাবে।',
+          title: 'সামনের দিনের সেবার জন্য প্রস্তুত',
+          detail: 'সেবার রেজিস্ট্রি ও ক্লিন রাউটিং কাঠামো থাকায় পরের প্রতিটি সেবা সরাসরি বর্তমান অ্যাপে যুক্ত করা যাবে।',
         },
       ],
     },
@@ -361,7 +361,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     contact: {
       sectionEyebrow: 'যোগাযোগ',
-      sectionTitle: 'আপনার মতামত বা একসাথে কাজ করাের প্রস্তাব পাঠান',
+      sectionTitle: 'আপনার মতামত বা একসাথে কাজ করার প্রস্তাব পাঠান',
       sectionSubtitle:
         'BANGLAVERSE সব সেবা সম্পর্কে যেকোনো প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য নিচের ফর্মটি লিখে পাঠান।',
       nameLabel: 'পুরো নাম',
@@ -388,7 +388,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     footer: {
       description:
-        'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব। গ্রামের কেনাবেচা, প্রবাসী সেবা, আধুনিক শিক্ষা ও ডাক্তার দেখানোর একসাথে ডিজিটাল প্ল্যাটফর্ম।',
+        'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব। গ্রামের কেনাবেচা, প্রবাসী সেবা, পড়াশোনা ও ডাক্তার দেখানোর একসাথে ডিজিটাল প্ল্যাটফর্ম।',
       navTitle: 'মেনু',
       modulesTitle: 'আমাদের সেবাগুলো',
       accountTitle: 'অ্যাকাউন্ট',
@@ -423,7 +423,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         'অ্যাপটি আবার লোড করলে অ্যাকাউন্ট খোলা, লগইন, পাসওয়ার্ড রিসেট এবং ড্যাশবোর্ড সরাসরি চালু হবে।',
       ],
       loginTitle: 'BANGLAVERSE-এ লগইন করুন',
-      loginSubtitle: 'একটি অ্যাকাউন্ট দিয়ে আপনার ড্যাশবোর্ড এবং সব সব সেবা সেবা পরিচালনা করুন।',
+      loginSubtitle: 'একটি অ্যাকাউন্ট দিয়ে আপনার ড্যাশবোর্ড এবং সব সেবা পরিচালনা করুন।',
       registerTitle: 'নতুন BANGLAVERSE অ্যাকাউন্ট তৈরি করুন',
       registerSubtitle: 'কয়েক সেকেন্ডেই আপনার নাগরিক প্রোফাইল শুরু করুন।',
       forgotTitle: 'পাসওয়ার্ড ভুলে গেলে',
@@ -467,9 +467,9 @@ export const translations: Record<Language, TranslationDictionary> = {
       languageLabel: 'নির্বাচিত ভাষা',
       accountStatusLabel: 'লগইন অবস্থা',
       connectedStatus: 'চালু Supabase সেশন',
-      quickModulesTitle: 'আপনার সব সেবা সেবাগুলো',
+      quickModulesTitle: 'আপনার সব সেবাগুলো',
       profileTitle: 'প্রোফাইল তথ্য',
-      profileSubtitle: 'আপনার নিজের তথ্য আপডেট করুন যা চারটি সেবােই ব্যবহৃত হবে।',
+      profileSubtitle: 'আপনার নিজের তথ্য আপডেট করুন যা চারটি সেবায়ই ব্যবহৃত হবে।',
       fullNameLabel: 'পুরো নাম',
       displayNameLabel: 'দেখানোর নাম',
       phoneLabel: 'মোবাইল নম্বর',
