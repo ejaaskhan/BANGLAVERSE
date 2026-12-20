@@ -150,8 +150,8 @@ export function Header() {
           <div className="hidden items-center gap-2.5 shrink-0 lg:flex">
             <Link
               to="/search"
-              aria-label={language === 'bn' ? 'সমন্বিত অনুসন্ধান (Ctrl+K)' : 'Unified Search (Ctrl+K)'}
-              title={language === 'bn' ? 'অনুসন্ধান (Ctrl+K)' : 'Search (Ctrl+K)'}
+              aria-label={language === 'bn' ? 'সব সেবায় খোঁজ (Ctrl+K)' : 'Unified Search (Ctrl+K)'}
+              title={language === 'bn' ? 'খোঁজ (Ctrl+K)' : 'Search (Ctrl+K)'}
               className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                 location.pathname === '/search'
                   ? 'border-emerald-400/70 bg-emerald-400/15 text-emerald-300'
@@ -205,7 +205,7 @@ export function Header() {
             <Link
               to="/search"
               onClick={() => setMobileOpen(false)}
-              aria-label={language === 'bn' ? 'অনুসন্ধান' : 'Search'}
+              aria-label={language === 'bn' ? 'খোঁজ' : 'Search'}
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
@@ -291,13 +291,13 @@ export function Header() {
                     className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-medium text-emerald-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-emerald-400"
                   >
                     <Search className="h-4 w-4" aria-hidden="true" />
-                    <span>{language === 'bn' ? 'সমন্বিত অনুসন্ধান' : 'Unified Search'}</span>
+                    <span>{language === 'bn' ? 'সব সেবায় খোঁজ' : 'Unified Search'}</span>
                   </Link>
                 </nav>
 
                 <div className="mt-4 border-t border-white/10 pt-4">
                   <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-                    {language === 'bn' ? 'জাতীয় সেবা মডিউল' : 'Ecosystem Modules'}
+                    {language === 'bn' ? 'জাতীয় সেবা সেবা' : 'Ecosystem Modules'}
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {MODULES.map((mod) => (
