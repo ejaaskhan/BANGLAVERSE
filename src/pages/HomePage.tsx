@@ -318,7 +318,7 @@ export function HomePage() {
                     >
                       <span>
                         {language === 'bn'
-                          ? `সকল ৪টি মডিউলে "${searchQuery.trim()}" খুঁজুন (সমন্বিত অনুসন্ধান)`
+                          ? `সব ৪টি সেবায় "${searchQuery.trim()}" খুঁজুন (সমন্বিত খোঁজ)`
                           : `Search "${searchQuery.trim()}" across all 4 modules (Unified Search)`}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -426,7 +426,7 @@ export function HomePage() {
                           mod.slug === 'porashona-360' ||
                           mod.slug === 'digital-doctor-khana' ? (
                             <span className="font-semibold text-[#006A4E]">
-                              {pick({ bn: 'সক্রিয় মডিউল', en: 'Active Module' })}
+                              {pick({ bn: 'চালু সেবা', en: 'Active Module' })}
                             </span>
                           ) : (
                             <span>{t.services.foundationNote}</span>
@@ -455,7 +455,7 @@ export function HomePage() {
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                       <span className="font-mono-num text-xs text-slate-400">
-                        /modules/{mod.slug}
+                         
                       </span>
                     </div>
                   </div>
