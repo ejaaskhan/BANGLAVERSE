@@ -239,7 +239,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       headline: 'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব।',
       subheadline:
         'গ্রামের অর্থনীতি, প্রবাসী সংযোগ, পড়াশোনা এবং ডিজিটাল স্বাস্থ্যসেবাকে একটি নিরাপদ, বাংলা-ইংরেজি দুই ভাষার প্ল্যাটফর্মে যুক্ত করার সামনের দিনেরমুখী উদ্যোগ।',
-      searchPlaceholder: 'সেবা, সেবা বা প্রশ্ন খুঁজুন (যেমন: GRAMVERSE, শিক্ষা, চিকিৎসা)...',
+      searchPlaceholder: 'সেবা বা প্রশ্ন খুঁজুন (যেমন: GRAMVERSE, শিক্ষা, চিকিৎসা)...',
       searchButton: 'খোঁজ',
       searchNoResults: 'আপনার খোঁজের সাথে মিলে এমন কোনো তথ্য পাওয়া যায়নি।',
       searchGroupModules: 'মূল সেবাগুলো',
@@ -256,7 +256,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       sectionSubtitle:
         'প্রতিটি সেবা আলাদা, কিন্তু সব একসাথেই আছে — ধাপে ধাপে নতুন সেবা যোগ করা যাবে।',
       exploreButton: 'বিস্তারিত দেখুন',
-      foundationNote: 'ফাউন্ডেশন প্রিভিউ',
+      foundationNote: 'প্রিভিউ',
     },
     about: {
       sectionEyebrow: 'আমাদের সম্পর্কে',
@@ -265,7 +265,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         'BANGLAVERSE শুধু একটি ওয়েবসাইট নয়—এটি বাংলাদেশের মানুষের প্রতিদিনের দরকারকে এক ছাদের নিচে আনার জন্য পরিকল্পিত একটি অনেক দিনের ডিজিটাল সব সেবা।',
       bodyParagraph:
         'গ্রাম থেকে শহর এবং প্রবাসের যেকোনো প্রান্ত থেকে যেন বাংলা ও ইংরেজি উভয় ভাষায় ভরসা করা যায় এমন ডিজিটাল সেবা পাওয়া যায়, সেই লক্ষ্য নিয়েই আমাদের ফাউন্ডেশন আর্কিটেকচার তৈরি করা হয়েছে।',
-      pillarsHeading: 'আমাদের মূল নীতিমালা',
+      pillarsHeading: 'আমাদের মূল কথা',
       pillars: [
         {
           title: 'সবার জন্য সহজে ব্যবহার',
@@ -286,7 +286,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       sectionTitle: 'একটাই অ্যাকাউন্ট, চারটি সেবা একসাথে',
       sectionSubtitle:
         'আলাদা আলাদা অ্যাপের ঝামেলা ছাড়াই একটি নিরাপদ প্রোফাইল, কার কী অনুমতি, সেই ব্যবস্থা ও নোটিফিকেশনের মাধ্যমে সব সেবা যুক্ত থাকবে।',
-      coreHubTitle: 'BANGLAVERSE কোর ফাউন্ডেশন',
+      coreHubTitle: 'BANGLAVERSE মূল ব্যবস্থা',
       coreHubDesc:
         'একটাই অথেনটিকেশন, বাংলা-ইংরেজি দুই ভাষার প্রোফাইল, অনুমতি অনুযায়ী নিরাপত্তা এবং রিয়েল-টাইম নোটিফিকেশন।',
       sharedLayers: [
@@ -303,13 +303,13 @@ export const translations: Record<Language, TranslationDictionary> = {
         {
           index: '০৩',
           title: 'সব নোটিফিকেশন এক জায়গায়',
-          detail: 'কৃষি বাজার, প্রবাসী সতর্কতা, পরীক্ষার সময় ও চিকিৎসকের অ্যাপয়েন্টমেন্ট আপডেট এক জায়গায়।',
+          detail: 'কৃষি বাজার, প্রবাসী সতর্কতা, পরীক্ষার সময় ও ডাক্তারের অ্যাপয়েন্টমেন্ট আপডেট এক জায়গায়।',
         },
       ],
     },
     why: {
       sectionEyebrow: 'কেন BANGLAVERSE',
-      sectionTitle: 'আন্তর্জাতিক মান ও দেশের মানুষের জীবনের সমন্বয়',
+      sectionTitle: 'সেরা মান, দেশের মানুষের জীবনের সাথে মিলিয়ে',
       sectionSubtitle:
         'দ্রুত চলা, নিরাপত্তা এবং বাংলা ভাষার প্রতি যত্ন নিয়ে প্রতিটি অংশের তৈরি করা হয়েছে।',
       reasons: [
@@ -337,7 +337,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     stats: {
       sectionEyebrow: 'আমাদের লক্ষ্য',
-      sectionTitle: 'আমাদের লক্ষ্যের সংখ্যা ও লক্ষ্য',
+      sectionTitle: 'আমাদের লক্ষ্যের সংখ্যা',
       demoNoticeTitle: 'উদাহরণের তথ্য (Demo Data)',
       demoNoticeBody:
         'নিচের সংখ্যাগুলো ফাউন্ডেশন পর্যায়ে প্রিভিউ ও লক্ষ্য হিসেবে দেখানো হচ্ছে; লাইভ Supabase ডেটাবেজ যুক্ত হলে আসল পরিসংখ্যান যুক্ত হবে।',
@@ -357,20 +357,20 @@ export const translations: Record<Language, TranslationDictionary> = {
     faq: {
       sectionEyebrow: 'সাধারণ প্রশ্ন',
       sectionTitle: 'BANGLAVERSE সম্পর্কে বারবার করা প্রশ্ন',
-      sectionSubtitle: 'আমাদের ফাউন্ডেশন, অ্যাকাউন্ট নিরাপত্তা এবং আসন্ন চারটি সেবা সম্পর্কে বিস্তারিত জানুন।',
+      sectionSubtitle: 'আমাদের ফাউন্ডেশন, অ্যাকাউন্ট নিরাপত্তা এবং সামনে আসা চারটি সেবা সম্পর্কে বিস্তারিত জানুন।',
     },
     contact: {
       sectionEyebrow: 'যোগাযোগ',
       sectionTitle: 'আপনার মতামত বা একসাথে কাজ করার প্রস্তাব পাঠান',
       sectionSubtitle:
-        'BANGLAVERSE সব সেবা সম্পর্কে যেকোনো প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য নিচের ফর্মটি লিখে পাঠান।',
+        'BANGLAVERSE নিয়ে যেকোনো প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য নিচের ফর্মটি লিখে পাঠান।',
       nameLabel: 'পুরো নাম',
       namePlaceholder: 'আপনার নাম লিখুন',
       emailLabel: 'ইমেইল ঠিকানা',
       emailPlaceholder: 'you@example.com',
       topicLabel: 'বিষয় বেছে নিন',
       topics: [
-        { value: 'general', label: 'সাধারণ জিজ্ঞাসা' },
+        { value: 'general', label: 'সাধারণ প্রশ্ন' },
         { value: 'partnership', label: 'একসাথে কাজ করা ও সহযোগিতা' },
         { value: 'modules', label: 'সেবা সম্পর্কিত পরামর্শ' },
         { value: 'support', label: 'টেকনিক্যাল সাহায্য' },
@@ -378,7 +378,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       messageLabel: 'বার্তা',
       messagePlaceholder: 'আপনার বার্তা বিস্তারিত লিখুন...',
       submitButton: 'বার্তা পাঠান',
-      demoNotice: 'ফাউন্ডেশন প্রিভিউ মোড: এই ফর্মটি ব্রাউজারে যাচাই সম্পন্ন করে; ব্যাকএন্ড ইমেইল সার্ভিস যুক্ত হলে সরাসরি সেভ করা হবে।',
+      demoNotice: 'প্রিভিউ মোড: এই ফর্মটি ব্রাউজারে যাচাই সম্পন্ন করে; ব্যাকএন্ড ইমেইল সার্ভিস যুক্ত হলে সরাসরি সেভ করা হবে।',
       successTitle: 'আপনার বার্তা পেয়েছি (প্রিভিউ নিশ্চিতকরণ)',
       successBody: 'ধন্যবাদ! আপনার বার্তাটি এই ব্রাউজারেই যাচাই করা হয়েছে। লাইভ সাইটে ইমেইল বা Supabase যুক্ত হলে এটি সরাসরি টিমের কাছে পৌঁছাবে।',
       sendAnother: 'আরেকটি বার্তা পাঠান',
@@ -388,7 +388,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     footer: {
       description:
-        'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব। গ্রামের কেনাবেচা, প্রবাসী সেবা, পড়াশোনা ও ডাক্তার দেখানোর একসাথে ডিজিটাল প্ল্যাটফর্ম।',
+        'এক বাংলাদেশ, এক ডিজিটাল বিশ্ব। গ্রামের কেনাবেচা, প্রবাসী সেবা, পড়াশোনা আর ডাক্তার সেবা — সব এক জায়গায় প্ল্যাটফর্ম।',
       navTitle: 'মেনু',
       modulesTitle: 'আমাদের সেবাগুলো',
       accountTitle: 'অ্যাকাউন্ট',
@@ -399,7 +399,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     modulePage: {
       backHome: 'হোমে ফিরে যান',
-      foundationStatus: 'ফাউন্ডেশন প্রিভিউ · পরের ধাপে পুরো সেবা যুক্ত হবে',
+      foundationStatus: 'প্রিভিউ · পরের ধাপে পুরো সেবা যুক্ত হবে',
       audienceLabel: 'কাদের জন্য',
       capabilitiesTitle: 'যা যা সুবিধা থাকবে',
       roadmapTitle: 'কাজের ধাপগুলো',
@@ -410,7 +410,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       earlyAccessSubmit: 'খবর পেতে চাই',
       earlyAccessSuccess: 'আপনার আগ্রহ এলাকার প্রিভিউ তালিকায় সেভ করা হয়েছে।',
       earlyAccessDemoNote: 'নমুনা ইন্টারেক্টিভ ফর্ম — Supabase টেবিল যুক্ত হলে স্বয়ংক্রিয়ভাবে সিঙ্ক হবে।',
-      otherModulesTitle: 'অন্যান্য BANGLAVERSE সেবা',
+      otherModulesTitle: 'অন্য BANGLAVERSE সেবা',
       openModule: 'বিস্তারিত দেখুন',
     },
     auth: {
@@ -456,15 +456,15 @@ export const translations: Record<Language, TranslationDictionary> = {
       protectedNoticeBody: 'ড্যাশবোর্ড দেখার জন্য Supabase সংযোগ এবং বৈধ সেশন প্রয়োজন।',
     },
     dashboard: {
-      title: 'ব্যবহারকারী ড্যাশবোর্ড',
+      title: 'আমার ড্যাশবোর্ড',
       breadcrumbHome: 'BANGLAVERSE',
       navOverview: 'এক নজরে',
       navProfile: 'প্রোফাইল',
       navNotifications: 'নোটিফিকেশন',
       signOut: 'লগআউট',
       welcomePrefix: 'স্বাগতম,',
-      roleLabel: 'অ্যাকাউন্ট ভূমিকা',
-      languageLabel: 'নির্বাচিত ভাষা',
+      roleLabel: 'অ্যাকাউন্টের ধরনকা',
+      languageLabel: 'বেছে নেওয়া ভাষা',
       accountStatusLabel: 'লগইন অবস্থা',
       connectedStatus: 'চালু Supabase সেশন',
       quickModulesTitle: 'আপনার সব সেবাগুলো',
@@ -479,7 +479,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       saveProfile: 'সেভ করুন',
       saving: 'সেভ হচ্ছে...',
       profileSaved: 'আপনার প্রোফাইল সফলভাবে আপডেট হয়েছে।',
-      notificationsTitle: 'নোটিফিকেশনসমূহ',
+      notificationsTitle: 'নোটিফিকেশনগুলো',
       notificationsSubtitle: 'প্ল্যাটফর্ম ও সেবা থেকে পাওয়া নতুন বার্তা।',
       notificationsEmpty: 'এই মুহূর্তে কোনো নতুন নোটিফিকেশন নেই।',
       markAsRead: 'পড়া হয়েছে চিহ্নিত করুন',
