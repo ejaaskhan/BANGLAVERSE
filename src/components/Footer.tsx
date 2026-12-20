@@ -119,7 +119,7 @@ export function Footer({ onReplaySplash }: FooterProps) {
               </li>
               <li>
                 <Link to="/search" className="transition-colors hover:text-white">
-                  {language === 'bn' ? 'সমন্বিত অনুসন্ধান' : 'Unified Search'}
+                  {language === 'bn' ? 'সব সেবায় খোঁজ' : 'Unified Search'}
                 </Link>
               </li>
             </ul>
