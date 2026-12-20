@@ -12,7 +12,7 @@ export function BrandLogo({ variant = 'compact', className = '' }: BrandLogoProp
   if (variant === 'splash') {
     return (
       <div
-        className={`relative flex items-center justify-center rounded-2xl bg-white/95 p-4 shadow-2xl ring-1 ring-white/25 ${className}`}
+        className={`relative flex items-center justify-center overflow-hidden rounded-[1.75rem] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/25 ${className}`}
       >
         {!imgFailed ? (
           <img
@@ -20,7 +20,7 @@ export function BrandLogo({ variant = 'compact', className = '' }: BrandLogoProp
             alt="BANGLAVERSE Logo"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-24 w-auto object-contain sm:h-32"
+            className="block h-40 w-60 object-cover sm:h-48 sm:w-72"
           />
         ) : (
           <FallbackBrandEmblem size="lg" />
