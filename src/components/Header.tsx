@@ -126,7 +126,7 @@ export function Header() {
             className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
             aria-label="BANGLAVERSE Home"
           >
-            <BrandLogo variant="compact" className="overflow-hidden rounded-md ring-1 ring-white/20" />
+            <BrandLogo variant="compact" className="overflow-hidden rounded-md bg-white px-1.5 py-0.5 ring-1 ring-white/20" />
           </Link>
 
           {/* Zone 2: Single-line Primary Navigation */}
@@ -260,7 +260,7 @@ export function Header() {
                   className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
                   aria-label="BANGLAVERSE Home"
                 >
-                  <BrandLogo variant="compact" className="overflow-hidden rounded-md ring-1 ring-white/20" />
+                  <BrandLogo variant="compact" className="overflow-hidden rounded-md bg-white px-1.5 py-0.5 ring-1 ring-white/20" />
                 </Link>
                 <button
                   type="button"
