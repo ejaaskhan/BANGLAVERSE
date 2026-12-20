@@ -117,29 +117,29 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#061428]/95 text-white shadow-[0_8px_30px_rgba(6,20,40,0.35)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
           {/* Zone 1: Clean Brand Lockup */}
           <Link
             to="/"
             onClick={() => handleNavClick('top', '/')}
-            className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006A4E]"
+            className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
             aria-label="BANGLAVERSE Home"
           >
-            <BrandLogo variant="compact" />
+            <BrandLogo variant="compact" className="overflow-hidden rounded-md ring-1 ring-white/20" />
           </Link>
 
           {/* Zone 2: Single-line Primary Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex"
+            className="hidden items-center gap-6 text-sm font-medium text-slate-200 lg:flex"
           >
             {navItems.map((item) => (
               <button
                 key={item.sectionId}
                 type="button"
                 onClick={() => handleNavClick(item.sectionId, item.to)}
-                className="relative py-1 text-slate-600 transition-colors hover:text-[#006A4E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006A4E] whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#006A4E] after:transition-all hover:after:w-full"
+                className="relative py-1 text-slate-200 transition-colors hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full"
               >
                 {item.label}
               </button>
@@ -152,10 +152,10 @@ export function Header() {
               to="/search"
               aria-label={language === 'bn' ? 'সমন্বিত অনুসন্ধান (Ctrl+K)' : 'Unified Search (Ctrl+K)'}
               title={language === 'bn' ? 'অনুসন্ধান (Ctrl+K)' : 'Search (Ctrl+K)'}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                 location.pathname === '/search'
-                  ? 'border-[#006A4E] bg-[#006A4E]/10 text-[#006A4E]'
-                  : 'border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#006A4E]'
+                  ? 'border-emerald-400/70 bg-emerald-400/15 text-emerald-300'
+                  : 'border-white/15 text-slate-200 hover:bg-white/10 hover:text-emerald-300'
               }`}
             >
               <Search className="h-4 w-4" aria-hidden="true" />
@@ -164,16 +164,16 @@ export function Header() {
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center rounded-lg bg-slate-100 p-1"
+              className="inline-flex items-center rounded-lg bg-white/10 p-1 ring-1 ring-white/10"
             >
               <button
                 type="button"
                 onClick={() => setLanguage('bn')}
                 aria-pressed={language === 'bn'}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                   language === 'bn'
-                    ? 'bg-white text-[#006A4E] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#006A4E] text-white shadow-xs'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 বাংলা
@@ -182,10 +182,10 @@ export function Header() {
                 type="button"
                 onClick={() => setLanguage('en')}
                 aria-pressed={language === 'en'}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                   language === 'en'
-                    ? 'bg-white text-[#006A4E] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#006A4E] text-white shadow-xs'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 EN
@@ -194,7 +194,7 @@ export function Header() {
 
             <Link
               to={user ? '/dashboard' : '/login'}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#006A4E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#00503B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#006A4E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#007A5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 whitespace-nowrap shrink-0"
             >
               {user ? t.nav.dashboard : t.nav.loginRegister}
             </Link>
@@ -206,14 +206,14 @@ export function Header() {
               to="/search"
               onClick={() => setMobileOpen(false)}
               aria-label={language === 'bn' ? 'অনুসন্ধান' : 'Search'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </Link>
             <button
               type="button"
               onClick={() => setLanguage(language === 'bn' ? 'en' : 'bn')}
-              className="min-h-[40px] rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
+              className="min-h-[40px] rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 whitespace-nowrap shrink-0"
             >
               {language === 'bn' ? 'EN' : 'বাংলা'}
             </button>
@@ -223,7 +223,7 @@ export function Header() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.menuLabel}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -251,22 +251,22 @@ export function Header() {
             />
 
             {/* Full-Height Slide-Over Panel with Internal Scrolling */}
-            <div className="relative z-10 flex h-full w-full max-w-sm flex-col border-l border-slate-200 bg-white shadow-2xl">
+            <div className="relative z-10 flex h-full w-full max-w-sm flex-col border-l border-white/10 bg-[#061428] text-white shadow-2xl">
               {/* Drawer Header */}
-              <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-4">
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
                 <Link
                   to="/"
                   onClick={() => handleNavClick('top', '/')}
-                  className="flex items-center whitespace-nowrap shrink-0"
+                  className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
                   aria-label="BANGLAVERSE Home"
                 >
-                  <BrandLogo variant="compact" />
+                  <BrandLogo variant="compact" className="overflow-hidden rounded-md ring-1 ring-white/20" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label={t.nav.closeMenu}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#061428]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-slate-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -280,7 +280,7 @@ export function Header() {
                       key={item.sectionId}
                       type="button"
                       onClick={() => handleNavClick(item.sectionId, item.to)}
-                      className="flex min-h-[44px] items-center rounded-lg px-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#006A4E]"
+                      className="flex min-h-[44px] items-center rounded-lg px-3 text-left text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-emerald-400"
                     >
                       {item.label}
                     </button>
@@ -288,15 +288,15 @@ export function Header() {
                   <Link
                     to="/search"
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-medium text-[#006A4E] hover:bg-slate-50"
+                    className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-medium text-emerald-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-emerald-400"
                   >
                     <Search className="h-4 w-4" aria-hidden="true" />
                     <span>{language === 'bn' ? 'সমন্বিত অনুসন্ধান' : 'Unified Search'}</span>
                   </Link>
                 </nav>
 
-                <div className="mt-4 border-t border-slate-100 pt-4">
-                  <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="mt-4 border-t border-white/10 pt-4">
+                  <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                     {language === 'bn' ? 'জাতীয় সেবা মডিউল' : 'Ecosystem Modules'}
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -305,7 +305,7 @@ export function Header() {
                         key={mod.slug}
                         to={`/modules/${mod.slug}`}
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[44px] items-center rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-[#006A4E] hover:text-[#006A4E]"
+                        className="flex min-h-[44px] items-center rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-100 hover:border-emerald-400/70 hover:bg-white/10 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-emerald-400"
                       >
                         {pick(mod.name)}
                       </Link>
@@ -313,11 +313,11 @@ export function Header() {
                   </div>
                 </div>
 
-                <div className="mt-5 border-t border-slate-100 pt-4">
+                <div className="mt-5 border-t border-white/10 pt-4">
                   <Link
                     to={user ? '/dashboard' : '/login'}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#006A4E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#00503B]"
+                    className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#006A4E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#007A5A]"
                   >
                     {user ? t.nav.dashboard : t.nav.loginRegister}
                   </Link>
